@@ -31,6 +31,8 @@
       margin: 0 auto;
       padding: 24px 18px 40px;
     }
+
+    /* ===== 顶部 ===== */
     header { text-align: center; padding: 12px 0 20px; }
     .club-badge {
       display: inline-flex;
@@ -55,6 +57,8 @@
       border-radius: 12px;
       padding: 12px 14px;
     }
+
+    /* ===== 卡片 ===== */
     .card {
       background: var(--card);
       border-radius: var(--radius);
@@ -65,6 +69,7 @@
     }
     .card h2 { font-size: 17px; font-weight: 600; }
     .card .tip { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+
     .qr-box {
       width: 230px;
       max-width: 100%;
@@ -80,11 +85,31 @@
       display: block;
       border-radius: 10px;
     }
+
     .note {
       margin-top: 10px;
       font-size: 12.5px;
       color: var(--ink-soft);
     }
+
+    /* ===== 价目表 ===== */
+    .price-card .frame {
+      margin: 16px 0 6px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fafaf7;
+      padding: 10px;
+    }
+    .price-card .frame.portrait { max-width: 280px; margin-left: auto; margin-right: auto; }
+    .price-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .price-card .frame + .frame { margin-top: 14px; }
+
+    /* ===== 合规声明 ===== */
     footer {
       margin-top: 28px;
       padding: 16px;
@@ -94,6 +119,7 @@
       text-align: center;
     }
     footer p { margin-top: 6px; }
+
     @media (min-width: 480px) {
       .wrap { padding: 32px 24px 48px; }
     }
@@ -101,6 +127,8 @@
 </head>
 <body>
   <div class="wrap">
+
+    <!-- ===== 顶部：俱乐部与董事长信息 ===== -->
     <header>
       <div class="club-badge">幻梦</div>
       <h1>幻梦俱乐部</h1>
@@ -108,6 +136,25 @@
       <p class="intro">欢迎联系幻梦俱乐部。添加董事长微信可沟通会员、活动与合作事宜；付款前请务必核对金额与用途。</p>
     </header>
 
+    <!-- ===== 卡片：价目表 ===== -->
+    <section class="card price-card" aria-label="俱乐部价目表">
+      <h2>俱乐部价目一览</h2>
+      <p class="tip">以下为充值、礼物、语聊与歌单价目，下单前请与董事长核对金额与内容</p>
+      <div class="frame portrait">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M8SRbiZEdotbSExOfEscvq9TnIc" alt="幻梦CLUB充值单">
+      </div>
+      <div class="frame portrait">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YSLJbrv3RoYvrRxKVRYcnMcpn1b" alt="幻梦CLUB礼物单">
+      </div>
+      <div class="frame">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WXudbZJT1oWdXrxHjMvcrDeJnAb" alt="语聊区价目">
+      </div>
+      <div class="frame">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P6PobnRrQoYYVyxkzKxc2ocGnWd" alt="歌单区价目">
+      </div>
+    </section>
+
+    <!-- ===== 卡片一：微信好友码 ===== -->
     <section class="card" aria-label="微信好友码">
       <h2>扫码添加董事长微信</h2>
       <p class="tip">长按下方二维码图片可保存到相册，再打开微信「扫一扫」添加</p>
@@ -117,6 +164,7 @@
       <p class="note">微信号：wxid_vz26bsnn6qlw22（添加时请注明来意）</p>
     </section>
 
+    <!-- ===== 卡片二：微信收款码 ===== -->
     <section class="card" aria-label="微信收款码">
       <h2>微信收款码</h2>
       <p class="tip">微信扫一扫下方二维码付款，付款前请与董事长核对收款金额、款项用途</p>
@@ -126,6 +174,7 @@
       <p class="note">付款备注：#付款:陈(wxid_vz26bsnn6qlw22)/收款/001</p>
     </section>
 
+    <!-- ===== 卡片三：支付宝收款码 ===== -->
     <section class="card" aria-label="支付宝收款码">
       <h2>支付宝收款码</h2>
       <p class="tip">打开支付宝「扫一扫」下方二维码付款，付款前请核对金额与用途</p>
@@ -135,6 +184,7 @@
       <p class="note">付款备注：#付款:陈(wxid_vz26bsnn6qlw22)/收款/001</p>
     </section>
 
+    <!-- ===== 合规与免责声明 ===== -->
     <footer>
       <p>本页面仅用于合法合规的商务联系与款项收付，不涉及任何违法违规活动。</p>
       <p>经营性收款建议使用官方商户收款码，并依法办理登记、申报纳税；如在微信内无法打开本页，可复制链接到手机浏览器访问。</p>
