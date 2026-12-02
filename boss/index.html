@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>幻梦 CLUB · 我的账户</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+--bg:#0b0507;--card:#1a0d12;--card2:#24121a;--gold:#d9b46a;--gold2:#f0d9a8;
+--red:#8c1f33;--red2:#c2354e;--txt:#efe4dc;--dim:#a8968e;--line:rgba(217,180,106,.22);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:
+radial-gradient(1200px 600px at 50% -10%,rgba(140,31,51,.45),transparent 60%),
+radial-gradient(800px 500px at 100% 100%,rgba(140,31,51,.18),transparent 60%),
+var(--bg);
+color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+min-height:100vh;padding:32px 18px 48px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:520px}
+.brand{text-align:center;margin-bottom:26px}
+.crest{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;
+background:radial-gradient(circle at 50% 40%,#f0d9a8,#c9a45c 45%,#7a5a24 100%);
+display:flex;align-items:center;justify-content:center;
+box-shadow:0 0 0 1px rgba(240,217,168,.5),0 8px 30px rgba(140,31,51,.45)}
+.crest span{font-size:30px;color:#3a1c22;font-weight:700;letter-spacing:1px}
+h1{margin:0;font-size:21px;letter-spacing:3px;font-weight:600;color:var(--gold2)}
+.sub{margin-top:8px;font-size:12px;color:var(--dim);letter-spacing:2px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));
+border:1px solid var(--line);border-radius:18px;padding:22px;
+box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+label{display:block;font-size:12px;color:var(--dim);letter-spacing:1px;margin-bottom:8px}
+.inputrow{display:flex;gap:10px}
+input[type=text]{flex:1;min-width:0;background:#0f070a;border:1px solid var(--line);border-radius:12px;
+color:var(--txt);padding:14px 14px;font-size:16px;letter-spacing:2px;outline:none;font-family:inherit}
+input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,106,.15)}
+input[type=text]::placeholder{color:#6b5850;letter-spacing:1px}
+button{background:linear-gradient(180deg,#d9b46a,#a8843c);color:#2b1519;border:0;border-radius:12px;
+padding:0 20px;font-size:15px;font-weight:700;letter-spacing:2px;cursor:pointer;font-family:inherit;
+transition:transform .12s,filter .12s}
+button:active{transform:scale(.97);filter:brightness(.95)}
+button:disabled{opacity:.6;cursor:default}
+.balance{margin:22px 0 6px;text-align:center;padding:26px 16px 22px;
+border-radius:16px;border:1px solid var(--line);
+background:radial-gradient(600px 200px at 50% 0%,rgba(194,53,78,.28),transparent 70%)}
+.balance .who{font-size:13px;color:var(--dim);letter-spacing:2px}
+.balance .num{font-size:46px;font-weight:800;letter-spacing:1px;line-height:1.1;margin:8px 0 4px;
+background:linear-gradient(180deg,#fff4dc,#e0bd77 55%,#a8843c);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.balance .unit{font-size:13px;color:var(--dim);letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stat{background:#150a0e;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat .k{font-size:11px;color:var(--dim);letter-spacing:1px}
+.stat .v{font-size:20px;font-weight:700;color:var(--gold2);margin-top:6px}
+h2{font-size:13px;color:var(--gold);letter-spacing:2px;font-weight:600;margin:26px 0 12px;
+display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.rec{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px dashed rgba(217,180,106,.14)}
+.rec:last-child{border-bottom:0}
+.rec .l{min-width:0}
+.rec .d{font-size:12px;color:var(--dim);letter-spacing:1px}
+.rec .n{font-size:12px;color:#8f7a72;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec .r{text-align:right;flex-shrink:0}
+.rec .a{font-size:15px;font-weight:700}
+.rec .a.plus{color:#79c98f}
+.rec .b{font-size:11px;color:var(--dim);margin-top:3px}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:26px 0;line-height:1.9}
+.msg{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.7;display:none}
+.msg.err{display:block;background:rgba(194,53,78,.12);border:1px solid rgba(194,53,78,.35);color:#f0b7c1}
+.msg.ok{display:block;background:rgba(121,201,143,.1);border:1px solid rgba(121,201,143,.3);color:#b7e5c3}
+.foot{margin-top:26px;text-align:center;font-size:11px;color:#6b5850;letter-spacing:1px;line-height:2}
+.foot a{color:#8f7a72;text-decoration:none}
+.tip{margin-top:14px;font-size:11.5px;color:#7b6860;line-height:1.9;letter-spacing:.5px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand">
+<div class="crest"><span>幻</span></div>
+<h1>幻梦 CLUB</h1>
+<div class="sub">我 的 账 户 · 余 额 查 询</div>
+</div>
+<div class="card" id="entry">
+<label>请输入你的专属查询码</label>
+<div class="inputrow">
+<input type="text" id="code" placeholder="HM-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+<button id="go">查询</button>
+</div>
+<div class="tip">查询码由俱乐部单独发送，仅对应你本人的账户。请勿转给他人。</div>
+<div class="msg" id="msg"></div>
+</div>
+<div id="result" class="hide">
+<div class="balance">
+<div class="who" id="who">—</div>
+<div class="num" id="balance">0.00</div>
+<div class="unit">卡 内 剩 余 （元）</div>
+</div>
+<div class="grid">
+<div class="stat"><div class="k">累计充值</div><div class="v" id="charge">¥0.00</div></div>
+<div class="stat"><div class="k">累计消费</div><div class="v" id="spend">¥0.00</div></div>
+</div>
+<h2>最近流水</h2>
+<div id="records"></div>
+<div class="foot">
+数据更新：<span id="updated">—</span><br>
+<a href="javascript:void(0)" id="again">切换账户</a>
+&nbsp;·&nbsp; 最终解释权归 幻梦 CLUB 所有
+</div>
+</div>
+</div>
+<script>
+const SALT = 'huanmeng-club-balance-v1';
+const ITER = 100000;
+const norm = c => (c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+async function sha(str){
+const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+}
+async function deriveKey(code){
+const raw = norm(code);
+const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(raw), 'PBKDF2', false, ['deriveKey']);
+return crypto.subtle.deriveKey(
+{ name:'PBKDF2', salt:new TextEncoder().encode(SALT), iterations:ITER, hash:'SHA-256' },
+base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+}
+function b64ToBytes(b64){
+const s = atob(String(b64).replace(/\s/g, ''));
+const arr = new Uint8Array(s.length);
+for (let i=0;i<s.length;i++) arr[i] = s.charCodeAt(i);
+return arr;
+}
+function money(n){
+const v = Number(n || 0);
+return v.toLocaleString('zh-CN', { minimumFractionDigits:2, maximumFractionDigits:2 });
+}
+const $ = id => document.getElementById(id);
+function showMsg(text, cls){
+const m = $('msg');
+m.className = 'msg ' + cls;
+m.textContent = text;
+}
+async function lookup(code, silent){
+const c = (code || '').trim();
+if (!norm(c)) { if(!silent) showMsg('请先输入查询码', 'err'); return; }
+const btn = $('go');
+btn.disabled = true;
+try {
+const resp = await fetch('./data.json?t=' + Date.now(), { cache:'no-store' });
+if (!resp.ok) throw new Error('nodata');
+const data = await resp.json();
+const id = (await sha(norm(c))).slice(0, 20);
+const item = (data.entries || []).find(e => e.id === id);
+if (!item) {
+showMsg('查询码不正确，或账户尚未开通。请向俱乐部核对。', 'err');
+btn.disabled = false;
+return;
+}
+const key = await deriveKey(c);
+const bytes = b64ToBytes(item.d);
+const iv = bytes.slice(0, 12);
+const ct = bytes.slice(12);
+const plain = await crypto.subtle.decrypt({ name:'AES-GCM', iv }, key, ct);
+const payload = JSON.parse(new TextDecoder().decode(plain));
+render(payload, data.updated);
+$('msg').className = 'msg';
+} catch (e) {
+if (String(e && e.message) === 'nodata' || e instanceof TypeError) {
+showMsg('数据暂时无法加载，请稍后再试。', 'err');
+} else {
+showMsg('查询码不正确，或账户尚未开通。请向俱乐部核对。', 'err');
+}
+}
+btn.disabled = false;
+}
+function render(p, updated){
+$('entry').classList.add('hide');
+$('result').classList.remove('hide');
+$('who').textContent = p.name || '—';
+$('balance').textContent = money(p.balance);
+$('charge').textContent = '¥' + money(p.charge);
+$('spend').textContent = '¥' + money(p.spend);
+$('updated').textContent = updated || '—';
+const box = $('records');
+const recs = p.records || [];
+if (!recs.length){
+box.innerHTML = '<div class="empty">暂无流水记录<br>充值后由俱乐部录入系统即可显示</div>';
+return;
+}
+box.innerHTML = recs.map(r => {
+const parts = [];
+if (Number(r.charge || 0) > 0) parts.push('<div class="a plus">+' + money(r.charge) + '</div>');
+if (Number(r.spend || 0) > 0) parts.push('<div class="a" style="color:#e08a97">-' + money(r.spend) + '</div>');
+if (!parts.length) parts.push('<div class="a" style="color:#8f7a72">—</div>');
+const bal = (r.balance == null) ? '' : '<div class="b">余额 ¥' + money(r.balance) + '</div>';
+return `<div class="rec">
+<div class="l"><div class="d">${r.date || ''}</div><div class="n">${escapeHtml(r.note || '充卡记录')}</div></div>
+<div class="r">${parts.join('')}${bal}</div>
+</div>`;
+}).join('');
+}
+function escapeHtml(s){
+return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+$('go').addEventListener('click', () => lookup($('code').value));
+$('code').addEventListener('keydown', e => { if (e.key === 'Enter') lookup($('code').value); });
+$('again').addEventListener('click', () => {
+$('result').classList.add('hide');
+$('entry').classList.remove('hide');
+$('code').value = '';
+$('msg').className = 'msg';
+});
+(function init(){
+const k = new URLSearchParams(location.search).get('k');
+if (k){ $('code').value = k; lookup(k, true); }
+})();
+</script>
+</body>
+</html>
