@@ -6,214 +6,50 @@
 <title>幻梦 CLUB · 我的账户</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
-:root{
---bg:#0b0507;--card:#1a0d12;--card2:#24121a;--gold:#d9b46a;--gold2:#f0d9a8;
---red:#8c1f33;--red2:#c2354e;--txt:#efe4dc;--dim:#a8968e;--line:rgba(217,180,106,.22);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:
-radial-gradient(1200px 600px at 50% -10%,rgba(140,31,51,.45),transparent 60%),
-radial-gradient(800px 500px at 100% 100%,rgba(140,31,51,.18),transparent 60%),
-var(--bg);
-color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-min-height:100vh;padding:32px 18px 48px;display:flex;justify-content:center}
-.wrap{width:100%;max-width:520px}
-.brand{text-align:center;margin-bottom:26px}
-.crest{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;
-background:radial-gradient(circle at 50% 40%,#f0d9a8,#c9a45c 45%,#7a5a24 100%);
-display:flex;align-items:center;justify-content:center;
-box-shadow:0 0 0 1px rgba(240,217,168,.5),0 8px 30px rgba(140,31,51,.45)}
-.crest span{font-size:30px;color:#3a1c22;font-weight:700;letter-spacing:1px}
-h1{margin:0;font-size:21px;letter-spacing:3px;font-weight:600;color:var(--gold2)}
-.sub{margin-top:8px;font-size:12px;color:var(--dim);letter-spacing:2px}
-.card{background:linear-gradient(160deg,var(--card2),var(--card));
-border:1px solid var(--line);border-radius:18px;padding:22px;
-box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
-label{display:block;font-size:12px;color:var(--dim);letter-spacing:1px;margin-bottom:8px}
-.inputrow{display:flex;gap:10px}
-input[type=text]{flex:1;min-width:0;background:#0f070a;border:1px solid var(--line);border-radius:12px;
-color:var(--txt);padding:14px 14px;font-size:16px;letter-spacing:2px;outline:none;font-family:inherit}
-input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,106,.15)}
-input[type=text]::placeholder{color:#6b5850;letter-spacing:1px}
-button{background:linear-gradient(180deg,#d9b46a,#a8843c);color:#2b1519;border:0;border-radius:12px;
-padding:0 20px;font-size:15px;font-weight:700;letter-spacing:2px;cursor:pointer;font-family:inherit;
-transition:transform .12s,filter .12s}
-button:active{transform:scale(.97);filter:brightness(.95)}
-button:disabled{opacity:.6;cursor:default}
-.balance{margin:22px 0 6px;text-align:center;padding:26px 16px 22px;
-border-radius:16px;border:1px solid var(--line);
-background:radial-gradient(600px 200px at 50% 0%,rgba(194,53,78,.28),transparent 70%)}
-.balance .who{font-size:13px;color:var(--dim);letter-spacing:2px}
-.balance .num{font-size:46px;font-weight:800;letter-spacing:1px;line-height:1.1;margin:8px 0 4px;
-background:linear-gradient(180deg,#fff4dc,#e0bd77 55%,#a8843c);
--webkit-background-clip:text;background-clip:text;color:transparent}
-.balance .unit{font-size:13px;color:var(--dim);letter-spacing:1px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.stat{background:#150a0e;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.stat .k{font-size:11px;color:var(--dim);letter-spacing:1px}
-.stat .v{font-size:20px;font-weight:700;color:var(--gold2);margin-top:6px}
-h2{font-size:13px;color:var(--gold);letter-spacing:2px;font-weight:600;margin:26px 0 12px;
-display:flex;align-items:center;gap:10px}
-h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-.rec{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px dashed rgba(217,180,106,.14)}
-.rec:last-child{border-bottom:0}
-.rec .l{min-width:0}
-.rec .d{font-size:12px;color:var(--dim);letter-spacing:1px}
-.rec .n{font-size:12px;color:#8f7a72;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rec .r{text-align:right;flex-shrink:0}
-.rec .a{font-size:15px;font-weight:700}
-.rec .a.plus{color:#79c98f}
-.rec .b{font-size:11px;color:var(--dim);margin-top:3px}
-.empty{text-align:center;color:var(--dim);font-size:13px;padding:26px 0;line-height:1.9}
-.msg{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.7;display:none}
-.msg.err{display:block;background:rgba(194,53,78,.12);border:1px solid rgba(194,53,78,.35);color:#f0b7c1}
-.msg.ok{display:block;background:rgba(121,201,143,.1);border:1px solid rgba(121,201,143,.3);color:#b7e5c3}
-.foot{margin-top:26px;text-align:center;font-size:11px;color:#6b5850;letter-spacing:1px;line-height:2}
-.foot a{color:#8f7a72;text-decoration:none}
-.tip{margin-top:14px;font-size:11.5px;color:#7b6860;line-height:1.9;letter-spacing:.5px}
-.hide{display:none}
+:root{--bg:#090406;--card:#190d12;--card2:#251219;--gold:#d9b46a;--gold2:#f0d9a8;--red:#8c1f33;--txt:#efe4dc;--dim:#aa968d;--line:rgba(217,180,106,.22)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1000px 520px at 50% -10%,rgba(140,31,51,.5),transparent 65%),radial-gradient(700px 500px at 100% 90%,rgba(140,31,51,.18),transparent 65%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:linear-gradient(rgba(217,180,106,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(217,180,106,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+button,input{font:inherit}.wrap{position:relative;width:min(100%,960px);margin:auto;padding:0 22px 46px}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.wordmark{font-size:14px;letter-spacing:4px;color:var(--gold2)}.privacy{font-size:10px;letter-spacing:2px;color:var(--dim);display:flex;align-items:center;gap:8px}.privacy:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero{min-height:calc(100vh - 78px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:64px;padding:64px 0}.brand{animation:rise .65s cubic-bezier(.23,1,.32,1) both}.crest{width:64px;height:64px;border:1px solid rgba(240,217,168,.55);border-radius:50%;display:grid;place-items:center;margin-bottom:26px;background:radial-gradient(circle at 50% 35%,#f0d9a8,#bd9450 52%,#67471d);box-shadow:0 12px 40px rgba(140,31,51,.38)}.crest span{font-size:27px;color:#35191f;font-weight:700}.eyebrow{font-size:11px;letter-spacing:4px;color:var(--gold);margin-bottom:18px}h1{font-size:clamp(40px,7vw,72px);font-weight:500;line-height:1.12;letter-spacing:4px;margin:0 0 22px}h1 em{font-style:normal;color:var(--gold2)}.intro{max-width:420px;color:var(--dim);font-size:14px;line-height:2;letter-spacing:1px}
+.card{background:linear-gradient(155deg,rgba(42,20,28,.97),rgba(20,9,14,.98));border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.035)}#entry{animation:rise .65s .12s cubic-bezier(.23,1,.32,1) both}.card-title{font-size:18px;letter-spacing:2px;margin:0 0 8px}.card-sub{font-size:12px;color:var(--dim);line-height:1.8;margin-bottom:24px}label{display:block;font-size:11px;color:var(--dim);letter-spacing:2px;margin-bottom:10px}input[type=text]{width:100%;background:#0e070a;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:15px 16px;font-size:16px;letter-spacing:3px;outline:none}input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,106,.12)}input[type=text]::placeholder{color:#6b5850;letter-spacing:2px}button{border:0;border-radius:12px;cursor:pointer;transition:transform .15s,filter .15s,background .15s}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}.primary{width:100%;margin-top:14px;padding:15px 20px;background:linear-gradient(180deg,#e2c17d,#a8843c);color:#2b1519;font-size:14px;font-weight:700;letter-spacing:3px}.primary:hover{filter:brightness(1.06)}.tip{font-size:11px;color:#806c64;line-height:1.9;margin-top:16px}.msg{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:12px;line-height:1.7;display:none}.msg.err{display:block;background:rgba(194,53,78,.12);border:1px solid rgba(194,53,78,.35);color:#f0b7c1}
+#result{padding:54px 0 0;animation:rise .55s cubic-bezier(.23,1,.32,1) both}.result-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}.result-head h1{font-size:clamp(30px,5vw,48px);margin:0}.text-btn{padding:10px 0;background:transparent;color:var(--gold);font-size:12px;letter-spacing:2px}.balance{position:relative;overflow:hidden;padding:42px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(600px 240px at 20% 0%,rgba(194,53,78,.28),transparent 70%),linear-gradient(145deg,#251219,#12090d)}.balance:after{content:"幻";position:absolute;right:26px;top:-42px;font-size:220px;line-height:1;color:rgba(217,180,106,.035);pointer-events:none}.who{font-size:12px;color:var(--dim);letter-spacing:3px}.num{font-size:clamp(48px,9vw,82px);font-weight:700;letter-spacing:-2px;line-height:1.1;margin:16px 0 10px;background:linear-gradient(180deg,#fff4dc,#e0bd77 58%,#a8843c);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}.unit{font-size:11px;color:var(--dim);letter-spacing:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.stat{background:rgba(25,13,18,.9);border:1px solid var(--line);border-radius:18px;padding:22px}.stat .k{font-size:11px;color:var(--dim);letter-spacing:2px}.stat .v{font-size:26px;color:var(--gold2);margin-top:10px;font-variant-numeric:tabular-nums}.section-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:36px 0 16px}h2{font-size:14px;letter-spacing:3px;font-weight:500;margin:0}.slider-actions{display:flex;align-items:center;gap:10px}.slide-btn{width:38px;height:38px;background:#1b0e13;border:1px solid var(--line);color:var(--gold2);font-size:18px}.slide-count{font-size:11px;color:var(--dim);letter-spacing:2px;min-width:54px;text-align:center;font-variant-numeric:tabular-nums}.records{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 1px 16px;scrollbar-width:none}.records::-webkit-scrollbar{display:none}.rec{flex:0 0 min(82%,330px);scroll-snap-align:start;min-height:170px;padding:22px;background:linear-gradient(150deg,#211016,#12090d);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column}.rec-top{display:flex;justify-content:space-between;gap:12px}.rec-index{font-size:10px;color:var(--gold);letter-spacing:2px}.rec .d{font-size:11px;color:var(--dim);letter-spacing:1px}.rec .n{font-size:15px;margin:22px 0;line-height:1.6;word-break:break-word}.rec-bottom{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:auto}.rec .a{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.rec .a.plus{color:#84cd96}.rec .a.minus{color:#e08a97}.rec .b{font-size:11px;color:var(--dim);text-align:right}.progress{height:2px;background:rgba(217,180,106,.1);overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}.empty{width:100%;text-align:center;color:var(--dim);font-size:13px;padding:40px 0;line-height:1.9}.foot{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:10px;color:#74615a;letter-spacing:1px;line-height:1.8}.hide{display:none!important}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:720px){.wrap{padding:0 18px 32px}.nav{height:66px}.privacy{font-size:9px;letter-spacing:1px}.hero{min-height:calc(100vh - 66px);grid-template-columns:1fr;gap:34px;padding:44px 0;align-content:center}.crest{margin-bottom:20px}h1{font-size:42px}.intro{font-size:13px}.card{padding:22px}.balance{padding:30px 24px}.grid{gap:12px}.stat{padding:18px}.stat .v{font-size:22px}.rec{flex-basis:86%}.foot{flex-direction:column}.result-head{align-items:center}#result{padding-top:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,#entry,#result{animation:none}.records{scroll-behavior:auto}button,.progress span{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="brand">
-<div class="crest"><span>幻</span></div>
-<h1>幻梦 CLUB</h1>
-<div class="sub">我 的 账 户 · 余 额 查 询</div>
-</div>
-<div class="card" id="entry">
-<label>请输入你的专属查询码</label>
-<div class="inputrow">
-<input type="text" id="code" placeholder="HM-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
-<button id="go">查询</button>
-</div>
-<div class="tip">查询码由俱乐部单独发送，仅对应你本人的账户。请勿转给他人。</div>
-<div class="msg" id="msg"></div>
-</div>
-<div id="result" class="hide">
-<div class="balance">
-<div class="who" id="who">—</div>
-<div class="num" id="balance">0.00</div>
-<div class="unit">卡 内 剩 余 （元）</div>
-</div>
-<div class="grid">
-<div class="stat"><div class="k">累计充值</div><div class="v" id="charge">¥0.00</div></div>
-<div class="stat"><div class="k">累计消费</div><div class="v" id="spend">¥0.00</div></div>
-</div>
-<h2>最近流水</h2>
-<div id="records"></div>
-<div class="foot">
-数据更新：<span id="updated">—</span><br>
-<a href="javascript:void(0)" id="again">切换账户</a>
-&nbsp;·&nbsp; 最终解释权归 幻梦 CLUB 所有
-</div>
-</div>
+  <nav class="nav" aria-label="账户导航"><div class="wordmark">幻梦 CLUB</div><div class="privacy">PRIVATE ACCOUNT</div></nav>
+  <section class="hero" id="hero">
+    <div class="brand"><div class="crest"><span>幻</span></div><div class="eyebrow">EXCLUSIVE MEMBERSHIP</div><h1>幻梦之间<br><em>尊享有据</em></h1><div class="intro">专属账户，私密查询。余额、充值与消费记录，仅在你输入本人查询码后于本机解密呈现。</div></div>
+    <div class="card" id="entry"><h2 class="card-title">我的账户</h2><div class="card-sub">输入俱乐部单独发送的专属查询码</div><label for="code">专属查询码</label><input type="text" id="code" placeholder="HM-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="primary" id="go">开启我的账户</button><div class="tip">查询码仅对应你本人，请勿转发。页面不会显示其他老板或俱乐部后台。</div><div class="msg" id="msg" role="status"></div></div>
+  </section>
+  <main id="result" class="hide">
+    <div class="result-head"><div><div class="eyebrow">ACCOUNT OVERVIEW</div><h1 id="who">—</h1></div><button class="text-btn" id="again">切换账户</button></div>
+    <section class="balance" aria-label="卡内余额"><div class="who">卡内剩余</div><div class="num" id="balance">0.00</div><div class="unit">人民币 · 元</div></section>
+    <div class="grid"><div class="stat"><div class="k">累计充值</div><div class="v" id="charge">¥0.00</div></div><div class="stat"><div class="k">累计消费</div><div class="v" id="spend">¥0.00</div></div></div>
+    <div class="section-head"><h2>最近流水</h2><div class="slider-actions" id="sliderActions"><span class="slide-count" id="slideCount">00 / 00</span><button class="slide-btn" id="prev" aria-label="上一张流水">‹</button><button class="slide-btn" id="next" aria-label="下一张流水">›</button></div></div>
+    <div class="records" id="records" aria-label="可横向滑动的最近流水"></div><div class="progress"><span id="slideProgress"></span></div>
+    <div class="foot"><span>数据更新：<span id="updated">—</span></span><span>左右滑动查看流水 · 最终解释权归 幻梦 CLUB 所有</span></div>
+  </main>
 </div>
 <script>
-const SALT = 'huanmeng-club-balance-v1';
-const ITER = 100000;
-const norm = c => (c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-async function sha(str){
-const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
-}
-async function deriveKey(code){
-const raw = norm(code);
-const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(raw), 'PBKDF2', false, ['deriveKey']);
-return crypto.subtle.deriveKey(
-{ name:'PBKDF2', salt:new TextEncoder().encode(SALT), iterations:ITER, hash:'SHA-256' },
-base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
-}
-function b64ToBytes(b64){
-const s = atob(String(b64).replace(/\s/g, ''));
-const arr = new Uint8Array(s.length);
-for (let i=0;i<s.length;i++) arr[i] = s.charCodeAt(i);
-return arr;
-}
-function money(n){
-const v = Number(n || 0);
-return v.toLocaleString('zh-CN', { minimumFractionDigits:2, maximumFractionDigits:2 });
-}
-const $ = id => document.getElementById(id);
-function showMsg(text, cls){
-const m = $('msg');
-m.className = 'msg ' + cls;
-m.textContent = text;
-}
-async function lookup(code, silent){
-const c = (code || '').trim();
-if (!norm(c)) { if(!silent) showMsg('请先输入查询码', 'err'); return; }
-const btn = $('go');
-btn.disabled = true;
-try {
-const resp = await fetch('./data.json?t=' + Date.now(), { cache:'no-store' });
-if (!resp.ok) throw new Error('nodata');
-const data = await resp.json();
-const id = (await sha(norm(c))).slice(0, 20);
-const item = (data.entries || []).find(e => e.id === id);
-if (!item) {
-showMsg('查询码不正确，或账户尚未开通。请向俱乐部核对。', 'err');
-btn.disabled = false;
-return;
-}
-const key = await deriveKey(c);
-const bytes = b64ToBytes(item.d);
-const iv = bytes.slice(0, 12);
-const ct = bytes.slice(12);
-const plain = await crypto.subtle.decrypt({ name:'AES-GCM', iv }, key, ct);
-const payload = JSON.parse(new TextDecoder().decode(plain));
-render(payload, data.updated);
-$('msg').className = 'msg';
-} catch (e) {
-if (String(e && e.message) === 'nodata' || e instanceof TypeError) {
-showMsg('数据暂时无法加载，请稍后再试。', 'err');
-} else {
-showMsg('查询码不正确，或账户尚未开通。请向俱乐部核对。', 'err');
-}
-}
-btn.disabled = false;
-}
-function render(p, updated){
-$('entry').classList.add('hide');
-$('result').classList.remove('hide');
-$('who').textContent = p.name || '—';
-$('balance').textContent = money(p.balance);
-$('charge').textContent = '¥' + money(p.charge);
-$('spend').textContent = '¥' + money(p.spend);
-$('updated').textContent = updated || '—';
-const box = $('records');
-const recs = p.records || [];
-if (!recs.length){
-box.innerHTML = '<div class="empty">暂无流水记录<br>充值后由俱乐部录入系统即可显示</div>';
-return;
-}
-box.innerHTML = recs.map(r => {
-const parts = [];
-if (Number(r.charge || 0) > 0) parts.push('<div class="a plus">+' + money(r.charge) + '</div>');
-if (Number(r.spend || 0) > 0) parts.push('<div class="a" style="color:#e08a97">-' + money(r.spend) + '</div>');
-if (!parts.length) parts.push('<div class="a" style="color:#8f7a72">—</div>');
-const bal = (r.balance == null) ? '' : '<div class="b">余额 ¥' + money(r.balance) + '</div>';
-return `<div class="rec">
-<div class="l"><div class="d">${r.date || ''}</div><div class="n">${escapeHtml(r.note || '充卡记录')}</div></div>
-<div class="r">${parts.join('')}${bal}</div>
-</div>`;
-}).join('');
-}
-function escapeHtml(s){
-return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-}
-$('go').addEventListener('click', () => lookup($('code').value));
-$('code').addEventListener('keydown', e => { if (e.key === 'Enter') lookup($('code').value); });
-$('again').addEventListener('click', () => {
-$('result').classList.add('hide');
-$('entry').classList.remove('hide');
-$('code').value = '';
-$('msg').className = 'msg';
-});
-(function init(){
-const k = new URLSearchParams(location.search).get('k');
-if (k){ $('code').value = k; lookup(k, true); }
-})();
+const SALT='huanmeng-club-balance-v1',ITER=100000;
+const norm=c=>(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const $=id=>document.getElementById(id);
+let querySeq=0;
+async function sha(str){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function deriveKey(code){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(code)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}
+function b64ToBytes(b64){const s=atob(String(b64).replace(/\s/g,''));const arr=new Uint8Array(s.length);for(let i=0;i<s.length;i++)arr[i]=s.charCodeAt(i);return arr}
+function money(n){return Number(n||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function showMsg(text){const m=$('msg');m.className='msg err';m.textContent=text}
+async function lookup(code,silent){const c=(code||'').trim();if(!norm(c)){if(!silent)showMsg('请先输入查询码');return}const seq=++querySeq,btn=$('go');btn.disabled=true;btn.textContent='正在私密解密';try{const resp=await fetch('./data.json?t='+Date.now(),{cache:'no-store'});if(!resp.ok)throw new Error('nodata');const data=await resp.json(),id=(await sha(norm(c))).slice(0,20),item=(data.entries||[]).find(e=>e.id===id);if(seq!==querySeq)return;if(!item){showMsg('查询码不正确，或账户尚未开通。请向俱乐部核对。');return}const key=await deriveKey(c),bytes=b64ToBytes(item.d),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12)),payload=JSON.parse(new TextDecoder().decode(plain));if(seq!==querySeq)return;render(payload,data.updated);$('msg').className='msg'}catch(e){if(seq===querySeq)showMsg(e instanceof TypeError||String(e&&e.message)==='nodata'?'数据暂时无法加载，请稍后再试。':'查询码不正确，或账户尚未开通。请向俱乐部核对。')}finally{if(seq===querySeq){btn.disabled=false;btn.textContent='开启我的账户'}}}
+function render(p,updated){$('hero').classList.add('hide');$('result').classList.remove('hide');$('who').textContent=p.name||'—';$('balance').textContent=money(p.balance);$('charge').textContent='¥'+money(p.charge);$('spend').textContent='¥'+money(p.spend);$('updated').textContent=updated||'—';const box=$('records'),recs=p.records||[];box.scrollLeft=0;if(!recs.length){box.innerHTML='<div class="empty">暂无流水记录<br>充值后由俱乐部录入系统即可显示</div>';$('sliderActions').classList.add('hide');$('slideProgress').style.width='0';return}$('sliderActions').classList.remove('hide');box.innerHTML=recs.map((r,i)=>{const charge=Number(r.charge||0),spend=Number(r.spend||0);let amount='<div class="a">—</div>';if(charge>0)amount='<div class="a plus">+'+money(charge)+'</div>';else if(spend>0)amount='<div class="a minus">-'+money(spend)+'</div>';const bal=r.balance==null?'':'<div class="b">余额<br>¥'+money(r.balance)+'</div>';return `<article class="rec"><div class="rec-top"><span class="rec-index">RECORD ${String(i+1).padStart(2,'0')}</span><span class="d">${escapeHtml(r.date||'')}</span></div><div class="n">${escapeHtml(r.note||'充卡记录')}</div><div class="rec-bottom">${amount}${bal}</div></article>`}).join('');requestAnimationFrame(updateSlider)}
+function updateSlider(){const box=$('records'),cards=box.querySelectorAll('.rec'),n=cards.length;if(!n)return;const max=Math.max(1,box.scrollWidth-box.clientWidth),ratio=Math.min(1,Math.max(0,box.scrollLeft/max));$('slideProgress').style.width=(100/n+ratio*(100-100/n))+'%';let current=Math.round(ratio*(n-1))+1;$('slideCount').textContent=String(current).padStart(2,'0')+' / '+String(n).padStart(2,'0');$('prev').disabled=box.scrollLeft<=2;$('next').disabled=box.scrollLeft>=max-2}
+function slide(dir){const box=$('records'),card=box.querySelector('.rec');if(!card)return;box.scrollBy({left:dir*(card.getBoundingClientRect().width+14),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+$('go').addEventListener('click',()=>lookup($('code').value));$('code').addEventListener('keydown',e=>{if(e.key==='Enter')lookup($('code').value)});$('again').addEventListener('click',()=>{querySeq++;$('result').classList.add('hide');$('hero').classList.remove('hide');$('code').value='';$('msg').className='msg';$('go').disabled=false;$('go').textContent='开启我的账户';window.scrollTo({top:0,behavior:'auto'})});$('records').addEventListener('scroll',()=>requestAnimationFrame(updateSlider),{passive:true});$('prev').addEventListener('click',()=>slide(-1));$('next').addEventListener('click',()=>slide(1));window.addEventListener('resize',updateSlider);
+(function init(){const k=new URLSearchParams(location.search).get('k');if(k){$('code').value=k;lookup(k,true)}})();
 </script>
 </body>
 </html>
