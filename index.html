@@ -3,184 +3,1738 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="微风俱乐部联系方式与价目表">
-  <title>微风俱乐部 · 联系与价目</title>
+  <meta name="theme-color" content="#f2f8f6">
+  <meta name="description" content="微风俱乐部联系方式与完整价目图库：预存充值、价目表、礼物单、周星礼与活动玩法">
+  <meta property="og:title" content="微风俱乐部 · 联系与完整价目图库">
+  <meta property="og:description" content="点击查看完整价目、预存福利、礼物单、周星礼与俱乐部活动">
+  <meta property="og:type" content="website">
+  <title>微风俱乐部 · 联系与完整价目图库</title>
   <style>
-    :root {
-      --bg: #f2f7f6;
-      --card: #ffffff;
-      --ink: #1f2b2d;
-      --ink-soft: #5d7377;
-      --line: #d7e6e4;
-      --brand: #2b6f74;
-      --brand-deep: #1d4f54;
-      --brand-soft: #e6f3f1;
-      --radius: 18px;
-      --shadow: 0 8px 26px rgba(29, 79, 84, 0.12);
+    :root{
+      --bg:#f2f8f6;
+      --bg-deep:#e7f1ee;
+      --card:rgba(255,255,255,.88);
+      --ink:#173335;
+      --ink-soft:#5f7a7c;
+      --line:rgba(37,106,109,.16);
+      --brand:#2a7275;
+      --brand-deep:#123d40;
+      --mint:#dff1ec;
+      --mint-strong:#c6e6df;
+      --accent:#c99a56;
+      --shadow:0 18px 52px rgba(22,64,67,.10);
+      --shadow-soft:0 8px 24px rgba(22,64,67,.07);
+      --radius:24px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-text-size-adjust: 100%;
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{
+      min-height:100vh;
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+      line-height:1.65;
+      background:
+        radial-gradient(900px 520px at 88% -8%,rgba(111,184,176,.25),transparent 64%),
+        radial-gradient(760px 480px at -8% 18%,rgba(177,219,201,.36),transparent 60%),
+        linear-gradient(180deg,#f8fcfa 0%,var(--bg) 48%,#f7faf8 100%);
+      background-attachment:fixed;
     }
-    .wrap {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 24px 18px 40px;
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+      opacity:.35;
+      background-image:
+        linear-gradient(rgba(37,106,109,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(37,106,109,.035) 1px,transparent 1px);
+      background-size:52px 52px;
+      mask-image:linear-gradient(to bottom,black,transparent 72%);
+      -webkit-mask-image:linear-gradient(to bottom,black,transparent 72%);
+    }
+    a{color:inherit}
+    button{font:inherit;color:inherit}
+    img{-webkit-user-drag:none}
+
+    /* ===== 顶部导航 ===== */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(247,252,250,.82);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:blur(18px) saturate(140%);
+      -webkit-backdrop-filter:blur(18px) saturate(140%);
+    }
+    .topbar-inner{
+      max-width:1180px;
+      margin:0 auto;
+      padding:10px 22px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .brand-mini{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      flex:0 0 auto;
+      font-weight:700;
+      color:var(--brand-deep);
+      letter-spacing:2px;
+      font-size:14px;
+    }
+    .brand-mini img{
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      object-fit:cover;
+      border:1px solid rgba(42,114,117,.22);
+      box-shadow:0 4px 14px rgba(42,114,117,.22);
+    }
+    .nav-scroll{
+      margin-left:auto;
+      display:flex;
+      align-items:center;
+      gap:5px;
+      overflow-x:auto;
+      scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+      padding:2px;
+    }
+    .nav-scroll::-webkit-scrollbar{display:none}
+    .nav-pill{
+      flex:0 0 auto;
+      padding:8px 13px;
+      border-radius:999px;
+      border:1px solid transparent;
+      color:var(--brand-deep);
+      text-decoration:none;
+      font-size:12.5px;
+      white-space:nowrap;
+      transition:background .18s,border-color .18s,transform .18s;
+      cursor:pointer;
+      background:transparent;
+    }
+    .nav-pill:hover{background:#fff;border-color:var(--line)}
+    .nav-pill:active{transform:scale(.97)}
+    .copy-link{
+      flex:0 0 auto;
+      padding:8px 13px;
+      border-radius:999px;
+      border:1px solid rgba(42,114,117,.28);
+      background:var(--brand);
+      color:#fff;
+      font-size:12px;
+      cursor:pointer;
+      white-space:nowrap;
+      transition:filter .18s,transform .18s;
+    }
+    .copy-link:hover{filter:brightness(1.06)}
+    .copy-link:active{transform:scale(.97)}
+
+    /* ===== 主容器 ===== */
+    .wrap{max-width:1180px;margin:0 auto;padding:0 22px 54px}
+
+    /* ===== 首屏 ===== */
+    .hero{
+      display:grid;
+      grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);
+      gap:42px;
+      align-items:center;
+      padding:58px 0 38px;
+    }
+    .hero-copy{min-width:0}
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.72);
+      border:1px solid var(--line);
+      color:var(--brand);
+      font-size:11px;
+      letter-spacing:2px;
+      font-weight:600;
+    }
+    .kicker::before{
+      content:"";
+      width:7px;height:7px;border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 4px rgba(201,154,86,.14);
+    }
+    .hero h1{
+      margin:18px 0 16px;
+      font-size:clamp(44px,6.4vw,80px);
+      line-height:1.02;
+      letter-spacing:5px;
+      color:var(--brand-deep);
+      font-weight:800;
+    }
+    .hero h1 small{
+      display:block;
+      margin-top:13px;
+      font-size:.3em;
+      line-height:1.4;
+      letter-spacing:5px;
+      font-weight:600;
+      color:var(--brand);
+    }
+    .hero-desc{
+      max-width:580px;
+      color:var(--ink-soft);
+      font-size:15px;
+      line-height:1.95;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:24px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      min-height:46px;
+      padding:11px 20px;
+      border-radius:999px;
+      text-decoration:none;
+      font-size:13.5px;
+      font-weight:600;
+      letter-spacing:1px;
+      border:1px solid transparent;
+      cursor:pointer;
+      transition:transform .18s,filter .18s,background .18s,border-color .18s;
+    }
+    .btn:active{transform:scale(.97)}
+    .btn-primary{
+      background:linear-gradient(135deg,#2f7c7f,#194e51);
+      color:#fff;
+      box-shadow:0 12px 26px rgba(26,80,83,.22);
+    }
+    .btn-primary:hover{filter:brightness(1.06)}
+    .btn-ghost{
+      background:rgba(255,255,255,.75);
+      border-color:var(--line);
+      color:var(--brand-deep);
+    }
+    .btn-ghost:hover{background:#fff}
+    .hero-side{
+      position:relative;
+      overflow:hidden;
+      min-height:350px;
+      padding:32px;
+      border-radius:32px;
+      color:#eefaf7;
+      background:
+        radial-gradient(360px 220px at 85% 10%,rgba(163,229,214,.28),transparent 65%),
+        linear-gradient(145deg,#1c5558 0%,#123b3e 58%,#0c2c2f 100%);
+      box-shadow:0 26px 70px rgba(17,54,57,.26);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .hero-side::before{
+      content:"";
+      position:absolute;
+      width:280px;height:280px;
+      right:-90px;bottom:-120px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 0 0 34px rgba(255,255,255,.035),0 0 0 68px rgba(255,255,255,.025);
+      pointer-events:none;
+    }
+    .hero-side-top{display:flex;align-items:center;gap:18px;position:relative;z-index:1}
+    .hero-logo{
+      width:96px;height:96px;
+      flex:0 0 96px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid rgba(255,255,255,.42);
+      box-shadow:0 14px 36px rgba(0,0,0,.28);
+    }
+    .hero-side h2{
+      font-size:24px;
+      letter-spacing:3px;
+      font-weight:600;
+      margin-bottom:5px;
+    }
+    .hero-side .side-sub{
+      font-size:11px;
+      letter-spacing:3px;
+      color:rgba(232,250,246,.66);
+    }
+    .side-text{
+      position:relative;
+      z-index:1;
+      margin-top:22px;
+      font-size:14px;
+      line-height:2;
+      color:rgba(235,250,247,.86);
+    }
+    .stats{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;
+      margin-top:24px;
+    }
+    .stat{
+      padding:14px 12px;
+      border-radius:16px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.13);
+      backdrop-filter:blur(8px);
+    }
+    .stat strong{
+      display:block;
+      font-size:22px;
+      line-height:1.2;
+      font-variant-numeric:tabular-nums;
+    }
+    .stat span{
+      display:block;
+      margin-top:4px;
+      font-size:10px;
+      letter-spacing:1.5px;
+      color:rgba(232,250,246,.62);
     }
 
-    /* ===== 顶部 ===== */
-    header { text-align: center; padding: 12px 0 20px; }
-    .club-logo {
-      width: 84px; height: 84px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 14px;
-      border: 1px solid rgba(43, 111, 116, 0.18);
-      box-shadow: 0 6px 18px rgba(43, 111, 116, 0.26);
+    /* ===== 负责人微信 ===== */
+    .panel{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.72);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:28px;
+      margin-top:16px;
+      backdrop-filter:blur(10px);
     }
-    h1 { font-size: 23px; font-weight: 700; letter-spacing: 1px; }
-    .subtitle { color: var(--ink-soft); font-size: 14px; margin-top: 6px; }
-    .intro {
-      margin-top: 14px;
-      font-size: 14px;
-      color: var(--ink-soft);
-      background: var(--brand-soft);
-      border-radius: 12px;
-      padding: 12px 14px;
+    .panel-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .panel-head h2{font-size:20px;letter-spacing:2px;color:var(--brand-deep)}
+    .panel-head p{font-size:12.5px;color:var(--ink-soft)}
+    .qr-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+      max-width:640px;
+      margin:0 auto;
+    }
+    .qr-card{
+      padding:16px;
+      border-radius:18px;
+      background:linear-gradient(180deg,#fff,#f4faf8);
+      border:1px solid var(--line);
+      text-align:center;
+    }
+    .qr-card .who{
+      color:var(--brand-deep);
+      font-weight:700;
+      font-size:13px;
+      letter-spacing:2px;
+      margin-bottom:10px;
+    }
+    .qr-card img{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius:12px;
+      background:#fff;
+      pointer-events:auto;
+      -webkit-touch-callout:default;
+    }
+    .qr-card .save-tip{
+      margin-top:8px;
+      font-size:10.5px;
+      color:var(--ink-soft);
+    }
+    .contact-foot{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .wxid{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 13px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-size:12px;
+      color:var(--ink-soft);
+    }
+    .wxid code{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      color:var(--brand-deep);
+      font-size:12px;
+      letter-spacing:.5px;
+    }
+    .mini-copy{
+      border:0;
+      background:var(--mint);
+      color:var(--brand-deep);
+      border-radius:999px;
+      padding:5px 10px;
+      font-size:10.5px;
+      cursor:pointer;
+    }
+    .mini-copy:active{transform:scale(.96)}
+    .notice{
+      margin-top:14px;
+      padding:11px 14px;
+      border-radius:12px;
+      background:rgba(223,241,236,.68);
+      border:1px solid rgba(42,114,117,.13);
+      font-size:12px;
+      color:var(--ink-soft);
+      text-align:center;
     }
 
-    /* ===== 卡片 ===== */
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 22px 18px;
-      margin-top: 20px;
-      text-align: center;
+    /* ===== 图库标题与筛选 ===== */
+    .gallery-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+      padding:46px 4px 8px;
+      scroll-margin-top:88px;
     }
-    .card h2 {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--brand-deep);
-      display: inline-block;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--brand-soft);
+    .gallery-head h2{
+      font-size:clamp(28px,4.2vw,44px);
+      color:var(--brand-deep);
+      letter-spacing:3px;
+      line-height:1.15;
     }
-    .card .tip { font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+    .gallery-head p{
+      margin-top:8px;
+      color:var(--ink-soft);
+      font-size:13px;
+      line-height:1.8;
+      max-width:620px;
+    }
+    .legend{
+      display:flex;
+      align-items:center;
+      gap:7px;
+      padding:8px 13px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.72);
+      font-size:11px;
+      color:var(--ink-soft);
+      white-space:nowrap;
+    }
+    .legend i{
+      width:7px;height:7px;
+      border-radius:50%;
+      background:var(--accent);
+      display:block;
+    }
+    .filter-bar{
+      position:sticky;
+      top:57px;
+      z-index:40;
+      display:flex;
+      gap:8px;
+      overflow-x:auto;
+      padding:12px 4px;
+      margin:10px 0 4px;
+      scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+      background:linear-gradient(180deg,rgba(242,248,246,.97) 72%,rgba(242,248,246,0));
+      backdrop-filter:blur(10px);
+    }
+    .filter-bar::-webkit-scrollbar{display:none}
+    .filter-btn{
+      flex:0 0 auto;
+      padding:9px 15px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.72);
+      color:var(--brand-deep);
+      font-size:12.5px;
+      cursor:pointer;
+      transition:background .18s,color .18s,border-color .18s,transform .18s;
+      white-space:nowrap;
+    }
+    .filter-btn:hover{background:#fff}
+    .filter-btn:active{transform:scale(.97)}
+    .filter-btn.active{
+      background:var(--brand-deep);
+      border-color:var(--brand-deep);
+      color:#fff;
+      box-shadow:0 8px 20px rgba(18,61,64,.2);
+    }
+    .filter-btn .count{
+      display:inline-block;
+      margin-left:6px;
+      opacity:.62;
+      font-size:10.5px;
+      font-variant-numeric:tabular-nums;
+    }
 
-    .frame {
-      margin: 16px 0 6px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #f8fbfa;
-      padding: 10px;
+    /* ===== 分类图库 ===== */
+    .gallery-section{margin-top:30px;scroll-margin-top:118px}
+    .gallery-section.hidden{display:none}
+    .sec-head{
+      display:flex;
+      align-items:center;
+      gap:11px;
+      margin-bottom:14px;
+      padding:0 4px;
     }
-    .frame.portrait { max-width: 280px; margin-left: auto; margin-right: auto; }
-    .frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 10px;
+    .sec-head .dot{
+      width:9px;height:9px;
+      border-radius:50%;
+      background:var(--brand);
+      box-shadow:0 0 0 5px rgba(42,114,117,.11);
+      flex:0 0 9px;
     }
-    .frame + .frame { margin-top: 14px; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .grid2 .frame { margin: 16px 0 0; }
-    .frame .who { font-size: 14px; font-weight: 600; color: var(--brand-deep); margin-bottom: 10px; }
+    .sec-head h3{
+      font-size:18px;
+      letter-spacing:2px;
+      color:var(--brand-deep);
+    }
+    .sec-count{
+      font-size:11px;
+      color:var(--ink-soft);
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.68);
+      border-radius:999px;
+      padding:2px 9px;
+    }
+    .shots{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:16px;
+      align-items:start;
+    }
+    .shot-card{
+      appearance:none;
+      width:100%;
+      border:0;
+      padding:0;
+      background:transparent;
+      text-align:left;
+      cursor:zoom-in;
+      color:inherit;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .shot-card:focus-visible{outline:3px solid rgba(42,114,117,.45);outline-offset:4px;border-radius:17px}
+    .shot-frame{
+      position:relative;
+      overflow:hidden;
+      border-radius:17px;
+      border:1px solid rgba(42,114,117,.14);
+      background:linear-gradient(135deg,#dcece8,#cfe5df);
+      box-shadow:var(--shadow-soft);
+    }
+    .shot-frame.portrait{aspect-ratio:3/4}
+    .shot-frame.wide{aspect-ratio:4/3}
+    .shot-frame img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:top center;
+      display:block;
+      transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .3s;
+      pointer-events:none;
+      user-select:none;
+      -webkit-user-select:none;
+      -webkit-touch-callout:none;
+      -webkit-user-drag:none;
+    }
+    .shot-card:hover .shot-frame img{transform:scale(1.035);filter:saturate(1.04)}
+    .shot-frame::after{
+      content:"点击放大";
+      position:absolute;
+      right:9px;
+      bottom:9px;
+      padding:4px 8px;
+      border-radius:999px;
+      background:rgba(9,36,38,.72);
+      border:1px solid rgba(255,255,255,.16);
+      color:#fff;
+      font-size:10px;
+      letter-spacing:1px;
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+      pointer-events:none;
+    }
+    .shot-meta{padding:9px 4px 0}
+    .shot-title{
+      font-size:13px;
+      font-weight:600;
+      line-height:1.5;
+      color:var(--ink);
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .shot-cat{
+      margin-top:3px;
+      font-size:10px;
+      letter-spacing:1.4px;
+      color:var(--ink-soft);
+    }
 
-    .note {
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: var(--ink-soft);
+    /* ===== 页脚 ===== */
+    .footer{
+      margin-top:50px;
+      padding:24px 16px 10px;
+      border-top:1px solid var(--line);
+      text-align:center;
+      color:var(--ink-soft);
+      font-size:11.5px;
+      line-height:2;
+    }
+    .footer strong{color:var(--brand-deep);letter-spacing:1px}
+
+    /* ===== 放大预览 ===== */
+    .lightbox{
+      position:fixed;
+      inset:0;
+      z-index:120;
+      display:none;
+      flex-direction:column;
+      background:
+        radial-gradient(900px 500px at 50% 0%,rgba(48,112,115,.22),transparent 60%),
+        rgba(5,20,22,.975);
+      color:#f2fbf9;
+      -webkit-user-select:none;
+      user-select:none;
+    }
+    .lightbox.open{display:flex}
+    .lb-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:calc(10px + env(safe-area-inset-top)) 18px 10px;
+      border-bottom:1px solid rgba(255,255,255,.09);
+      background:rgba(5,20,22,.62);
+    }
+    .lb-heading{min-width:0}
+    .lb-chip{
+      display:inline-block;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid rgba(214,242,236,.24);
+      background:rgba(255,255,255,.07);
+      color:#a9d9d1;
+      font-size:10px;
+      letter-spacing:1.6px;
+    }
+    .lb-title{
+      margin-top:4px;
+      font-size:14px;
+      font-weight:500;
+      letter-spacing:.5px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:min(68vw,680px);
+    }
+    .lb-close{
+      width:42px;height:42px;
+      flex:0 0 42px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.2);
+      background:rgba(255,255,255,.08);
+      color:#fff;
+      font-size:24px;
+      line-height:1;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+    }
+    .lb-close:active{transform:scale(.95)}
+    .lb-stage{
+      position:relative;
+      flex:1 1 auto;
+      min-height:0;
+      overflow:hidden;
+    }
+    .lb-viewport{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      touch-action:none;
+      cursor:grab;
+    }
+    .lb-viewport.dragging{cursor:grabbing}
+    .lb-canvas{
+      width:100%;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transform-origin:center center;
+      will-change:transform;
+    }
+    .lb-canvas img{
+      max-width:calc(100% - 110px);
+      max-height:100%;
+      width:auto;
+      height:auto;
+      object-fit:contain;
+      display:block;
+      pointer-events:none;
+      user-select:none;
+      -webkit-user-select:none;
+      -webkit-touch-callout:none;
+      -webkit-user-drag:none;
+      border-radius:4px;
+      box-shadow:0 24px 90px rgba(0,0,0,.5);
+    }
+    .lb-watermark{
+      position:absolute;
+      inset:-20%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none;
+      opacity:.075;
+      color:#fff;
+      font-size:clamp(30px,6.4vw,66px);
+      font-weight:800;
+      letter-spacing:12px;
+      transform:rotate(-26deg);
+      white-space:nowrap;
+      mix-blend-mode:screen;
+    }
+    .lb-nav{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      z-index:4;
+      width:46px;height:46px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.2);
+      background:rgba(8,28,30,.68);
+      color:#eaf9f5;
+      font-size:26px;
+      line-height:1;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      backdrop-filter:blur(8px);
+      -webkit-backdrop-filter:blur(8px);
+    }
+    .lb-nav:disabled{opacity:.25;cursor:default}
+    .lb-nav:active:not(:disabled){transform:translateY(-50%) scale(.95)}
+    #lbPrev{left:14px}
+    #lbNext{right:14px}
+    .lb-loading{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:2;
+      pointer-events:none;
+    }
+    .lb-loading[hidden]{display:none}
+    .spinner{
+      width:30px;height:30px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,.18);
+      border-top-color:#bfe7df;
+      animation:spin .8s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .lb-bottom{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      padding:10px 18px calc(11px + env(safe-area-inset-bottom));
+      border-top:1px solid rgba(255,255,255,.09);
+      background:rgba(5,20,22,.74);
+    }
+    .lb-counter{font-size:12px;letter-spacing:1px;color:rgba(239,251,248,.78);font-variant-numeric:tabular-nums}
+    .lb-tools{display:flex;align-items:center;gap:7px}
+    .lb-btn{
+      min-width:38px;
+      height:36px;
+      padding:0 11px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.08);
+      color:#ecfaf7;
+      font-size:13px;
+      cursor:pointer;
+    }
+    .lb-btn:active{transform:scale(.96)}
+    .lb-btn.zoom-label{cursor:default;color:#a8d8d0;font-variant-numeric:tabular-nums;min-width:56px}
+    .lb-protect{
+      font-size:10px;
+      letter-spacing:.6px;
+      color:rgba(236,250,246,.55);
+      text-align:right;
     }
 
-    /* ===== 合规声明 ===== */
-    footer {
-      margin-top: 28px;
-      padding: 16px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--ink-soft);
-      text-align: center;
+    /* ===== 防保存 / 失焦保护 ===== */
+    .protected-zone img,
+    .lightbox img{
+      -webkit-touch-callout:none!important;
+      -webkit-user-select:none!important;
+      user-select:none!important;
+      -webkit-user-drag:none!important;
     }
-    footer p { margin-top: 6px; }
+    .guard-layer{
+      position:fixed;
+      inset:0;
+      z-index:220;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background:rgba(5,21,23,.72);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+    }
+    html.guard-on .guard-layer{display:flex}
+    html.guard-on .protected-zone,
+    html.guard-on .lightbox{filter:blur(22px) saturate(.45) brightness(.52)}
+    .guard-card{
+      max-width:360px;
+      width:100%;
+      padding:26px 22px;
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,.2);
+      background:rgba(10,38,41,.86);
+      color:#f1fbf8;
+      text-align:center;
+      box-shadow:0 26px 80px rgba(0,0,0,.5);
+    }
+    .guard-card .icon{
+      width:48px;height:48px;
+      margin:0 auto 12px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(255,255,255,.22);
+      background:rgba(255,255,255,.08);
+      font-size:22px;
+    }
+    .guard-card h3{font-size:17px;letter-spacing:1px;margin-bottom:6px}
+    .guard-card p{font-size:12px;line-height:1.8;color:rgba(236,251,247,.72)}
 
-    @media (min-width: 480px) {
-      .wrap { padding: 32px 24px 48px; }
+    /* ===== 提示条 ===== */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:calc(22px + env(safe-area-inset-bottom));
+      transform:translate(-50%,16px);
+      z-index:300;
+      opacity:0;
+      pointer-events:none;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(12,42,45,.92);
+      border:1px solid rgba(255,255,255,.16);
+      color:#fff;
+      font-size:12px;
+      letter-spacing:.5px;
+      transition:opacity .22s,transform .22s;
+      box-shadow:0 14px 36px rgba(0,0,0,.28);
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    /* ===== 响应式：平板 / 手机 ===== */
+    @media (max-width:1040px){
+      .hero{grid-template-columns:1fr;gap:28px;padding-top:42px}
+      .hero-side{min-height:0}
+      .shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @media (max-width:760px){
+      .topbar-inner{padding:8px 14px;gap:8px}
+      .brand-mini span{display:inline;font-size:13px;letter-spacing:1.5px}
+      .brand-mini img{width:34px;height:34px}
+      .nav-scroll{display:none}
+      .copy-link{padding:8px 12px;margin-left:auto}
+      .wrap{padding:0 16px 38px}
+      .hero{padding:32px 0 24px;gap:22px}
+      .hero h1{letter-spacing:3px}
+      .hero-desc{font-size:14px}
+      .hero-side{padding:24px;border-radius:24px}
+      .hero-logo{width:78px;height:78px;flex-basis:78px}
+      .hero-side h2{font-size:20px}
+      .stats{gap:8px}
+      .stat{padding:11px 9px}
+      .stat strong{font-size:19px}
+      .panel{padding:20px 16px;border-radius:20px}
+      .gallery-head{padding-top:32px}
+      .filter-bar{top:51px}
+      .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .shot-meta{padding-top:7px}
+      .shot-title{font-size:12px}
+      .lb-title{max-width:56vw;font-size:13px}
+      .lb-canvas img{max-width:100%;max-height:100%}
+      .lb-nav{width:40px;height:40px;font-size:22px}
+      #lbPrev{left:6px}
+      #lbNext{right:6px}
+      .lb-bottom{padding:8px 12px calc(9px + env(safe-area-inset-bottom));gap:8px}
+      .lb-protect{width:100%;text-align:center;order:3}
+    }
+    @media (max-width:420px){
+      .qr-grid{gap:10px}
+      .qr-card{padding:10px}
+      .qr-card .who{font-size:12px;letter-spacing:1px}
+      .hero-actions{gap:8px}
+      .btn{padding:10px 16px;font-size:13px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *{transition:none!important;animation:none!important}
+    }
+    @media print{
+      html,body{background:#fff!important}
+      body *{visibility:hidden!important}
+      body::before{
+        content:"本页面图片仅供在线预览，不支持打印、保存或截图";
+        visibility:visible!important;
+        position:fixed;
+        inset:0;
+        display:grid;
+        place-items:center;
+        padding:24px;
+        text-align:center;
+        font-size:20px;
+        color:#123d40;
+        background:#fff;
+        z-index:9999;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mini" href="#top" aria-label="微风俱乐部首页">
+        <img src="https://aka.doubaocdn.com/s/GxKyWCvZ8I" alt="微风俱乐部 Logo">
+        <span>微风俱乐部</span>
+      </a>
+      <nav class="nav-scroll" aria-label="页面导航">
+        <a class="nav-pill" href="#contact">负责人微信</a>
+        <button class="nav-pill" type="button" data-jump-cat="预存充值">预存充值</button>
+        <button class="nav-pill" type="button" data-jump-cat="价目表">价目表</button>
+        <button class="nav-pill" type="button" data-jump-cat="礼物单">礼物单</button>
+        <button class="nav-pill" type="button" data-jump-cat="周星礼">周星礼</button>
+        <button class="nav-pill" type="button" data-jump-cat="活动玩法">活动玩法</button>
+      </nav>
+      <button class="copy-link" type="button" id="copyPageLink">复制链接</button>
+    </div>
+  </header>
 
-    <!-- ===== 顶部 ===== -->
-    <header>
-      <img class="club-logo" src="https://aka.doubaocdn.com/s/GxKyWCvZ8I" alt="微风俱乐部 Logo">
-      <h1>微风俱乐部</h1>
-      <p class="subtitle">联系通道 · 价目一览</p>
-      <p class="intro">欢迎联系微风俱乐部。添加负责人微信可沟通会员、活动与合作事宜；下单前，请务必核对项目与金额用途。</p>
-    </header>
+  <main class="wrap" id="top">
+    <section class="hero" aria-label="微风俱乐部">
+      <div class="hero-copy">
+        <span class="kicker">WEIFENG CLUB · 联系与图库</span>
+        <h1>微风俱乐部<small>联系通道 · 完整价目与福利</small></h1>
+        <p class="hero-desc">这里汇总了微风俱乐部的预存充值、综合价目、礼物单、限定周星礼与日常活动玩法。点击任意图片即可放大查看，支持手机、平板与电脑同步浏览。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#gallery">查看完整图库</a>
+          <a class="btn btn-ghost" href="#contact">添加负责人微信</a>
+        </div>
+      </div>
+      <aside class="hero-side" aria-label="图库概览">
+        <div class="hero-side-top">
+          <img class="hero-logo" src="https://aka.doubaocdn.com/s/GxKyWCvZ8I" alt="微风俱乐部 Logo">
+          <div>
+            <h2>微风之间 · 清晰有据</h2>
+            <div class="side-sub">OFFICIAL PRICE & GIFT GALLERY</div>
+          </div>
+        </div>
+        <p class="side-text">价目、预存与礼物福利统一在线展示，内容以图内说明为准。下单或充值前，请与负责人再次核对项目与金额用途。</p>
+        <div class="stats">
+          <div class="stat"><strong>31</strong><span>图库张数</span></div>
+          <div class="stat"><strong>5</strong><span>内容分类</span></div>
+          <div class="stat"><strong>3 端</strong><span>手机 / 平板 / 电脑</span></div>
+        </div>
+      </aside>
+    </section>
 
-    <!-- ===== 微信好友码：董事长 / 副董事长 ===== -->
-    <section class="card" aria-label="微信好友码">
-      <h2>扫码添加负责人微信</h2>
-      <p class="tip">长按下方二维码图片保存到相册，再打开微信「扫一扫」添加，添加时请注明来意</p>
-      <div class="grid2">
-        <div class="frame">
+    <!-- ===== 负责人微信 ===== -->
+    <section class="panel" id="contact" aria-label="负责人微信">
+      <div class="panel-head">
+        <div>
+          <h2>扫码添加负责人微信</h2>
+          <p>长按下方二维码保存到相册，再打开微信「扫一扫」添加，添加时请注明来意。</p>
+        </div>
+      </div>
+      <div class="qr-grid">
+        <div class="qr-card">
           <div class="who">董事长</div>
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E741bhewoooKX0xF4FxcF5jHnue" alt="董事长微信好友码">
+          <img class="qr-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E741bhewoooKX0xF4FxcF5jHnue" alt="董事长微信好友码" draggable="false">
+          <div class="save-tip">长按二维码保存到相册</div>
         </div>
-        <div class="frame">
+        <div class="qr-card">
           <div class="who">副董事长</div>
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X505b1XkHoLjZ6xuC4Qcyo7znod" alt="副董事长微信好友码">
+          <img class="qr-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X505b1XkHoLjZ6xuC4Qcyo7znod" alt="副董事长微信好友码" draggable="false">
+          <div class="save-tip">长按二维码保存到相册</div>
         </div>
       </div>
-      <p class="note">董事长微信号：wxid_vz26bsnn6qlw22</p>
+      <div class="contact-foot">
+        <div class="wxid">董事长微信号：<code id="wxidText">wxid_vz26bsnn6qlw22</code><button class="mini-copy" type="button" id="copyWxid">复制</button></div>
+      </div>
+      <div class="notice">图片仅供在线预览：图库已关闭右键保存、长按下载与打印；系统级截屏 / 录屏请自觉遵守，勿转发。</div>
     </section>
 
-    <!-- ===== 价格总表 ===== -->
-    <section class="card" aria-label="价格总表">
-      <h2>价格总表</h2>
-      <p class="tip">项目与价格以表内为准，下单前请与负责人核对</p>
-      <div class="frame portrait">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fsi2bSUAyoO9WPxUzxbcICHtnkh" alt="价格总表">
+    <!-- ===== 图库 ===== -->
+    <section class="gallery-head" id="gallery" aria-label="价目与活动图库">
+      <div>
+        <h2>完整价目与活动图库</h2>
+        <p>共 31 张图，包含预存充值、价目表、礼物单、周星礼与活动玩法。点击图片放大后可双指缩放、拖动查看，也可左右切换上一张 / 下一张。</p>
       </div>
+      <div class="legend"><i></i>点击任意图片可放大</div>
     </section>
 
-    <!-- ===== 充值单 / 礼物单 ===== -->
-    <section class="card" aria-label="充值单与礼物单">
-      <h2>充值单 / 礼物单</h2>
-      <div class="grid2">
-        <div class="frame">
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UGrpbARpIot4RBxUf6mc260Pnkh" alt="充值单">
-        </div>
-        <div class="frame">
-          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wlgnb9lZUoLumbxxZXOch1MlnHb" alt="礼物单">
-        </div>
+    <div class="filter-bar" id="filterBar" role="tablist" aria-label="图库分类筛选"></div>
+
+    <div id="gallerySections" class="protected-zone">
+      <section class="gallery-section" id="cat-0" data-cat="预存充值" aria-label="预存充值">
+      <div class="sec-head"><span class="dot"></span><h3>预存充值</h3><span class="sec-count">5 张</span></div>
+      <div class="shots">
+        <article class="shot-card" data-index="0" data-cat="预存充值" role="button" tabindex="0" aria-label="放大查看：预存表与专属福利">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JAfSbGXGuojiLKx6p3wcdy6wnhD" alt="预存表与专属福利" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">预存表与专属福利</div>
+            <div class="shot-cat">预存充值</div>
+          </div>
+        </article><article class="shot-card" data-index="1" data-cat="预存充值" role="button" tabindex="0" aria-label="放大查看：威风俱乐部预存表（基础区 / 进阶区）">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UonMbMuIDoK7VdxNBsmcBW8jncW" alt="威风俱乐部预存表（基础区 / 进阶区）" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">威风俱乐部预存表（基础区 / 进阶区）</div>
+            <div class="shot-cat">预存充值</div>
+          </div>
+        </article><article class="shot-card" data-index="2" data-cat="预存充值" role="button" tabindex="0" aria-label="放大查看：预存表（文字版）">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VNFwbvYWdoKmi1xNDM1cu1DvnKg" alt="预存表（文字版）" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">预存表（文字版）</div>
+            <div class="shot-cat">预存充值</div>
+          </div>
+        </article><article class="shot-card" data-index="3" data-cat="预存充值" role="button" tabindex="0" aria-label="放大查看：威风 CLUB 充值福利表">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S5RCbrPoqosM8AxAN6pcLw0Rn4c" alt="威风 CLUB 充值福利表" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">威风 CLUB 充值福利表</div>
+            <div class="shot-cat">预存充值</div>
+          </div>
+        </article><article class="shot-card" data-index="4" data-cat="预存充值" role="button" tabindex="0" aria-label="放大查看：威风俱乐部常规预存表">
+          <div class="shot-frame wide">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JM1bbmA0MohSxnxv53hccWUinJc" alt="威风俱乐部常规预存表" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">威风俱乐部常规预存表</div>
+            <div class="shot-cat">预存充值</div>
+          </div>
+        </article>
       </div>
     </section>
-
-    <!-- ===== 语聊区 / 歌单区 ===== -->
-    <section class="card" aria-label="语聊区与歌单区">
-      <h2>语聊区 / 歌单区</h2>
-      <div class="frame">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F9Iwbp1NxotWlCx2FAbcVrXrnTd" alt="语聊区">
-      </div>
-      <div class="frame">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FEJNbpQbModyxGxsViFcp0CrnUh" alt="歌单区">
+    <section class="gallery-section" id="cat-5" data-cat="价目表" aria-label="价目表">
+      <div class="sec-head"><span class="dot"></span><h3>价目表</h3><span class="sec-count">5 张</span></div>
+      <div class="shots">
+        <article class="shot-card" data-index="5" data-cat="价目表" role="button" tabindex="0" aria-label="放大查看：综合价目表（和平 / 蛋仔 / 三角洲）">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PWnzbh2uIo7HvQxVXMLct2DVnMd" alt="综合价目表（和平 / 蛋仔 / 三角洲）" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">综合价目表（和平 / 蛋仔 / 三角洲）</div>
+            <div class="shot-cat">价目表</div>
+          </div>
+        </article><article class="shot-card" data-index="6" data-cat="价目表" role="button" tabindex="0" aria-label="放大查看：综合价目表（游戏 / 陪玩 / 包天）">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IGsab0NJlovT2CxMCj2c6bGKnwc" alt="综合价目表（游戏 / 陪玩 / 包天）" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">综合价目表（游戏 / 陪玩 / 包天）</div>
+            <div class="shot-cat">价目表</div>
+          </div>
+        </article><article class="shot-card" data-index="7" data-cat="价目表" role="button" tabindex="0" aria-label="放大查看：威风价格表（超自然 / 代肝 / 赌金）">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KZD0bXKX9owoqfxChiAcN5nJnGh" alt="威风价格表（超自然 / 代肝 / 赌金）" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">威风价格表（超自然 / 代肝 / 赌金）</div>
+            <div class="shot-cat">价目表</div>
+          </div>
+        </article><article class="shot-card" data-index="8" data-cat="价目表" role="button" tabindex="0" aria-label="放大查看：瓦罗兰特特价表">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LNDUb5W42opMQWxC6hNcHukcnGf" alt="瓦罗兰特特价表" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">瓦罗兰特特价表</div>
+            <div class="shot-cat">价目表</div>
+          </div>
+        </article><article class="shot-card" data-index="9" data-cat="价目表" role="button" tabindex="0" aria-label="放大查看：猫咪小窝价目">
+          <div class="shot-frame wide">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FK8Wbw8tToc5JUxDZWxcWBDOnce" alt="猫咪小窝价目" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">猫咪小窝价目</div>
+            <div class="shot-cat">价目表</div>
+          </div>
+        </article>
       </div>
     </section>
+    <section class="gallery-section" id="cat-10" data-cat="礼物单" aria-label="礼物单">
+      <div class="sec-head"><span class="dot"></span><h3>礼物单</h3><span class="sec-count">9 张</span></div>
+      <div class="shots">
+        <article class="shot-card" data-index="10" data-cat="礼物单" role="button" tabindex="0" aria-label="放大查看：威风 Club 长驻礼物单">
+          <div class="shot-frame wide">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PRJ9bQHofokpnNxRJzKc069pn2e" alt="威风 Club 长驻礼物单" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">威风 Club 长驻礼物单</div>
+            <div class="shot-cat">礼物单</div>
+          </div>
+        </article><article class="shot-card" data-index="11" data-cat="礼物单" role="button" tabindex="0" aria-label="放大查看：威风专属礼物单">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Gxo0bqeCIo7ZWExtAbFcqbXhnTb" alt="威风专属礼物单" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">威风专属礼物单</div>
+            <div class="shot-cat">礼物单</div>
+          </div>
+        </article><article class="shot-card" data-index="12" data-cat="礼物单" role="button" tabindex="0" aria-label="放大查看：威风 CLUB 限定礼物单">
+          <div class="shot-frame wide">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JR2gbWDqIogfuOx52IEcPw4Unih" alt="威风 CLUB 限定礼物单" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">威风 CLUB 限定礼物单</div>
+            <div class="shot-cat">礼物单</div>
+          </div>
+        </article><article class="shot-card" data-index="13" data-cat="礼物单" role="button" tabindex="0" aria-label="放大查看：威风限定礼物单（企鹅版）">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Zqs1bTWuuoQ7cexjxE7coNfMn9b" alt="威风限定礼物单（企鹅版）" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">威风限定礼物单（企鹅版）</div>
+            <div class="shot-cat">礼物单</div>
+          </div>
+        </article><article class="shot-card" data-index="14" data-cat="礼物单" role="button" tabindex="0" aria-label="放大查看：感谢老板投喂">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RKLxbVeyOo7UuGxvMuEcOA87nFg" alt="感谢老板投喂" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">感谢老板投喂</div>
+            <div class="shot-cat">礼物单</div>
+          </div>
+        </article><article class="shot-card" data-index="15" data-cat="礼物单" role="button" tabindex="0" aria-label="放大查看：Chiikawa 常驻礼物">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IXcVbbVSHocof5xP6C8cWZ0NnFo" alt="Chiikawa 常驻礼物" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">Chiikawa 常驻礼物</div>
+            <div class="shot-cat">礼物单</div>
+          </div>
+        </article><article class="shot-card" data-index="16" data-cat="礼物单" role="button" tabindex="0" aria-label="放大查看：WF Club 恶搞礼物单（黑粉版）">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z1WIbMFmJoHqfOxqrwycBQLCnSd" alt="WF Club 恶搞礼物单（黑粉版）" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">WF Club 恶搞礼物单（黑粉版）</div>
+            <div class="shot-cat">礼物单</div>
+          </div>
+        </article><article class="shot-card" data-index="17" data-cat="礼物单" role="button" tabindex="0" aria-label="放大查看：WF-CLUB 无畏契约礼物单">
+          <div class="shot-frame wide">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JMkebMGqZoPGL0xs5aocNLDmnVg" alt="WF-CLUB 无畏契约礼物单" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">WF-CLUB 无畏契约礼物单</div>
+            <div class="shot-cat">礼物单</div>
+          </div>
+        </article><article class="shot-card" data-index="18" data-cat="礼物单" role="button" tabindex="0" aria-label="放大查看：恶搞礼物单（黑白版）">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RDeGbqlOgowb8ExDcXqcqq73nse" alt="恶搞礼物单（黑白版）" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">恶搞礼物单（黑白版）</div>
+            <div class="shot-cat">礼物单</div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="gallery-section" id="cat-19" data-cat="周星礼" aria-label="周星礼">
+      <div class="sec-head"><span class="dot"></span><h3>周星礼</h3><span class="sec-count">7 张</span></div>
+      <div class="shots">
+        <article class="shot-card" data-index="19" data-cat="周星礼" role="button" tabindex="0" aria-label="放大查看：周星礼 · 蝶翼翩纱 / 心萤轻叩 / 凝釉玫瑰">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RorpbdNQNoryfWxOHNQclw8KnGh" alt="周星礼 · 蝶翼翩纱 / 心萤轻叩 / 凝釉玫瑰" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">周星礼 · 蝶翼翩纱 / 心萤轻叩 / 凝釉玫瑰</div>
+            <div class="shot-cat">周星礼</div>
+          </div>
+        </article><article class="shot-card" data-index="20" data-cat="周星礼" role="button" tabindex="0" aria-label="放大查看：周星礼 · 忧郁蝴蝶 / 花絮玫瑰 / 雾屿戒指">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F9EQbkbzuowILrxHiN7co8i5nQh" alt="周星礼 · 忧郁蝴蝶 / 花絮玫瑰 / 雾屿戒指" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">周星礼 · 忧郁蝴蝶 / 花絮玫瑰 / 雾屿戒指</div>
+            <div class="shot-cat">周星礼</div>
+          </div>
+        </article><article class="shot-card" data-index="21" data-cat="周星礼" role="button" tabindex="0" aria-label="放大查看：黑粉兔叽限定周星礼">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tt4qbLvLKoZrJlx7qukc24eOnFe" alt="黑粉兔叽限定周星礼" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">黑粉兔叽限定周星礼</div>
+            <div class="shot-cat">周星礼</div>
+          </div>
+        </article><article class="shot-card" data-index="22" data-cat="周星礼" role="button" tabindex="0" aria-label="放大查看：疯狂星期四限定周星礼">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B0ADbVDpOoeMoMxGNGtcZ8fAnOo" alt="疯狂星期四限定周星礼" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">疯狂星期四限定周星礼</div>
+            <div class="shot-cat">周星礼</div>
+          </div>
+        </article><article class="shot-card" data-index="23" data-cat="周星礼" role="button" tabindex="0" aria-label="放大查看：花火大会限定周星礼">
+          <div class="shot-frame wide">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SWvvbY1n7okfauxM6gxcStm6njg" alt="花火大会限定周星礼" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">花火大会限定周星礼</div>
+            <div class="shot-cat">周星礼</div>
+          </div>
+        </article><article class="shot-card" data-index="24" data-cat="周星礼" role="button" tabindex="0" aria-label="放大查看：周星礼 · 音乐碎片 / 时光重塑 / 天鹅之堡">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EtF1bnVjAoHtvZxHBA5cQLKYnds" alt="周星礼 · 音乐碎片 / 时光重塑 / 天鹅之堡" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">周星礼 · 音乐碎片 / 时光重塑 / 天鹅之堡</div>
+            <div class="shot-cat">周星礼</div>
+          </div>
+        </article><article class="shot-card" data-index="25" data-cat="周星礼" role="button" tabindex="0" aria-label="放大查看：WF 限定周星礼">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xz5sbhnsuoYdEmxIcbDc6NBFnSe" alt="WF 限定周星礼" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">WF 限定周星礼</div>
+            <div class="shot-cat">周星礼</div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="gallery-section" id="cat-26" data-cat="活动玩法" aria-label="活动玩法">
+      <div class="sec-head"><span class="dot"></span><h3>活动玩法</h3><span class="sec-count">5 张</span></div>
+      <div class="shots">
+        <article class="shot-card" data-index="26" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：侦探小狐狸 · 疯狂飞行棋">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZeyxbGZBco6SaYx1hyDckludnfZ" alt="侦探小狐狸 · 疯狂飞行棋" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">侦探小狐狸 · 疯狂飞行棋</div>
+            <div class="shot-cat">活动玩法</div>
+          </div>
+        </article><article class="shot-card" data-index="27" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：威风 Club 抽奖活动">
+          <div class="shot-frame wide">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BFKqbOM4ooaeu6xAbkhcutsOnbd" alt="威风 Club 抽奖活动" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">威风 Club 抽奖活动</div>
+            <div class="shot-cat">活动玩法</div>
+          </div>
+        </article><article class="shot-card" data-index="28" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：8.8 元超级大转盘">
+          <div class="shot-frame wide">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTLfboYPqotuaKxu2uccrx3mnFe" alt="8.8 元超级大转盘" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">8.8 元超级大转盘</div>
+            <div class="shot-cat">活动玩法</div>
+          </div>
+        </article><article class="shot-card" data-index="29" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：WF 俱乐部大富翁">
+          <div class="shot-frame portrait">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VJStbYWAeo7WJDxp0I8cc0Q9nBP" alt="WF 俱乐部大富翁" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">WF 俱乐部大富翁</div>
+            <div class="shot-cat">活动玩法</div>
+          </div>
+        </article><article class="shot-card" data-index="30" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：夏日限定 · 饮品单">
+          <div class="shot-frame wide">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NYZ4blkoyodD1ixRRO5cf87RnAg" alt="夏日限定 · 饮品单" loading="lazy" decoding="async" draggable="false">
+          </div>
+          <div class="shot-meta">
+            <div class="shot-title">夏日限定 · 饮品单</div>
+            <div class="shot-cat">活动玩法</div>
+          </div>
+        </article>
+      </div>
+    </section>
+    </div>
 
-    <!-- ===== 合规与免责声明 ===== -->
-    <footer>
-      <p>本页面仅用于合法合规的商务联系与咨询，不涉及任何违法违规活动。</p>
-      <p>如在微信内无法打开本页，可复制链接到手机浏览器访问。</p>
+    <footer class="footer">
+      <p><strong>微风俱乐部</strong> · 本页面仅用于合法合规的商务联系与咨询，不涉及任何违法违规活动。</p>
+      <p>如在微信内无法打开本页，可复制链接到手机浏览器访问；手机 / 平板 / 电脑三端显示同一版本。</p>
       <p>© 微风俱乐部 保留所有权利</p>
     </footer>
+  </main>
+
+  <!-- ===== 放大预览 ===== -->
+  <div class="lightbox protected-zone" id="lightbox" aria-hidden="true">
+    <div class="lb-top">
+      <div class="lb-heading">
+        <span class="lb-chip" id="lbChip">微风俱乐部</span>
+        <h2 class="lb-title" id="lbTitle">图片预览</h2>
+      </div>
+      <button class="lb-close" type="button" id="lbClose" aria-label="关闭放大预览">×</button>
+    </div>
+    <div class="lb-stage">
+      <div class="lb-viewport" id="lbViewport" aria-label="图片放大区域，可拖动和缩放">
+        <div class="lb-canvas" id="lbCanvas"><img id="lbImg" src="https://aka.doubaocdn.com/s/GxKyWCvZ8I" alt="微风俱乐部" draggable="false"></div>
+        <div class="lb-watermark" aria-hidden="true">微风俱乐部 · 在线预览</div>
+      </div>
+      <div class="lb-loading" id="lbLoading"><span class="spinner" aria-label="图片加载中"></span></div>
+      <button class="lb-nav" type="button" id="lbPrev" aria-label="上一张图片">‹</button>
+      <button class="lb-nav" type="button" id="lbNext" aria-label="下一张图片">›</button>
+    </div>
+    <div class="lb-bottom">
+      <span class="lb-counter" id="lbCounter">0 / 0</span>
+      <div class="lb-tools">
+        <button class="lb-btn" type="button" id="lbZoomOut" aria-label="缩小">−</button>
+        <button class="lb-btn" type="button" id="lbFit">适应</button>
+        <button class="lb-btn" type="button" id="lbZoomIn" aria-label="放大">＋</button>
+        <span class="lb-btn zoom-label" id="lbZoomLabel">100%</span>
+      </div>
+      <span class="lb-protect">仅限在线预览 · 已启用防保存保护</span>
+    </div>
   </div>
+
+  <!-- ===== 防截屏 / 失焦保护层 ===== -->
+  <div class="guard-layer" id="guardLayer" role="status" aria-live="polite">
+    <div class="guard-card">
+      <div class="icon">◈</div>
+      <h3 id="guardTitle">图片已临时隐藏</h3>
+      <p id="guardText">检测到可能触及保存或截屏的操作，返回页面后将继续显示。</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const GALLERY = [{"title":"预存表与专属福利","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JAfSbGXGuojiLKx6p3wcdy6wnhD","w":1097,"h":1958},{"title":"威风俱乐部预存表（基础区 / 进阶区）","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UonMbMuIDoK7VdxNBsmcBW8jncW","w":906,"h":1280},{"title":"预存表（文字版）","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VNFwbvYWdoKmi1xNDM1cu1DvnKg","w":1176,"h":1280},{"title":"威风 CLUB 充值福利表","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S5RCbrPoqosM8AxAN6pcLw0Rn4c","w":1104,"h":2362},{"title":"威风俱乐部常规预存表","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JM1bbmA0MohSxnxv53hccWUinJc","w":1220,"h":740},{"title":"综合价目表（和平 / 蛋仔 / 三角洲）","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PWnzbh2uIo7HvQxVXMLct2DVnMd","w":1280,"h":4096},{"title":"综合价目表（游戏 / 陪玩 / 包天）","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IGsab0NJlovT2CxMCj2c6bGKnwc","w":1280,"h":4096},{"title":"威风价格表（超自然 / 代肝 / 赌金）","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KZD0bXKX9owoqfxChiAcN5nJnGh","w":848,"h":2712},{"title":"瓦罗兰特特价表","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LNDUb5W42opMQWxC6hNcHukcnGf","w":848,"h":2434},{"title":"猫咪小窝价目","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FK8Wbw8tToc5JUxDZWxcWBDOnce","w":1220,"h":846},{"title":"威风 Club 长驻礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PRJ9bQHofokpnNxRJzKc069pn2e","w":1080,"h":608},{"title":"威风专属礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Gxo0bqeCIo7ZWExtAbFcqbXhnTb","w":978,"h":1280},{"title":"威风 CLUB 限定礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JR2gbWDqIogfuOx52IEcPw4Unih","w":1279,"h":725},{"title":"威风限定礼物单（企鹅版）","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Zqs1bTWuuoQ7cexjxE7coNfMn9b","w":1280,"h":1255},{"title":"感谢老板投喂","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RKLxbVeyOo7UuGxvMuEcOA87nFg","w":1220,"h":1821},{"title":"Chiikawa 常驻礼物","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IXcVbbVSHocof5xP6C8cWZ0NnFo","w":1056,"h":1855},{"title":"WF Club 恶搞礼物单（黑粉版）","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z1WIbMFmJoHqfOxqrwycBQLCnSd","w":1220,"h":2008},{"title":"WF-CLUB 无畏契约礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JMkebMGqZoPGL0xs5aocNLDmnVg","w":1220,"h":633},{"title":"恶搞礼物单（黑白版）","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RDeGbqlOgowb8ExDcXqcqq73nse","w":1095,"h":1063},{"title":"周星礼 · 蝶翼翩纱 / 心萤轻叩 / 凝釉玫瑰","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RorpbdNQNoryfWxOHNQclw8KnGh","w":1080,"h":1080},{"title":"周星礼 · 忧郁蝴蝶 / 花絮玫瑰 / 雾屿戒指","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F9EQbkbzuowILrxHiN7co8i5nQh","w":1080,"h":1080},{"title":"黑粉兔叽限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tt4qbLvLKoZrJlx7qukc24eOnFe","w":1286,"h":1280},{"title":"疯狂星期四限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B0ADbVDpOoeMoMxGNGtcZ8fAnOo","w":1220,"h":1202},{"title":"花火大会限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SWvvbY1n7okfauxM6gxcStm6njg","w":1220,"h":805},{"title":"周星礼 · 音乐碎片 / 时光重塑 / 天鹅之堡","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EtF1bnVjAoHtvZxHBA5cQLKYnds","w":1220,"h":1203},{"title":"WF 限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xz5sbhnsuoYdEmxIcbDc6NBFnSe","w":1220,"h":1129},{"title":"侦探小狐狸 · 疯狂飞行棋","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZeyxbGZBco6SaYx1hyDckludnfZ","w":1220,"h":1707},{"title":"威风 Club 抽奖活动","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BFKqbOM4ooaeu6xAbkhcutsOnbd","w":1220,"h":710},{"title":"8.8 元超级大转盘","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTLfboYPqotuaKxu2uccrx3mnFe","w":1220,"h":675},{"title":"WF 俱乐部大富翁","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VJStbYWAeo7WJDxp0I8cc0Q9nBP","w":1220,"h":1483},{"title":"夏日限定 · 饮品单","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NYZ4blkoyodD1ixRRO5cf87RnAg","w":1220,"h":843}];
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    /* ===== 复制链接 / 微信号 ===== */
+    const toast = $('#toast');
+    let toastTimer = 0;
+    function showToast(text) {
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+    async function copyText(text, okMessage) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast(okMessage || '已复制');
+      } catch (err) {
+        showToast('复制失败，请手动选择文字复制');
+      }
+    }
+    const copyPageBtn = $('#copyPageLink');
+    if (copyPageBtn) copyPageBtn.addEventListener('click', () => copyText(location.href, '页面链接已复制'));
+    const copyWxidBtn = $('#copyWxid');
+    if (copyWxidBtn) copyWxidBtn.addEventListener('click', () => copyText($('#wxidText').textContent.trim(), '微信号已复制'));
+
+    /* ===== 分类筛选 ===== */
+    const filterBar = $('#filterBar');
+    const sections = $$('.gallery-section');
+    const categories = [['all', '全部', GALLERY.length]].concat(
+      Object.entries(GALLERY.reduce((acc, item) => {
+        acc[item.cat] = (acc[item.cat] || 0) + 1;
+        return acc;
+      }, {})).map(([label, count]) => [label, label, count])
+    );
+    filterBar.innerHTML = categories.map(([key, label, count], idx) =>
+      `<button class="filter-btn${idx === 0 ? ' active' : ''}" type="button" role="tab" aria-selected="${idx === 0}" data-filter="${key}">${label}<span class="count">${count}</span></button>`
+    ).join('');
+
+    function applyFilter(key) {
+      const target = key || 'all';
+      $$('.filter-btn', filterBar).forEach(btn => {
+        const active = btn.dataset.filter === target;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      sections.forEach(sec => {
+        sec.classList.toggle('hidden', target !== 'all' && sec.dataset.cat !== target);
+      });
+    }
+    filterBar.addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      applyFilter(btn.dataset.filter);
+    });
+    $$('[data-jump-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.jumpCat);
+        document.getElementById('gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* ===== 放大预览 ===== */
+    const lightbox = $('#lightbox');
+    const lbViewport = $('#lbViewport');
+    const lbCanvas = $('#lbCanvas');
+    const lbImg = $('#lbImg');
+    const lbTitle = $('#lbTitle');
+    const lbChip = $('#lbChip');
+    const lbCounter = $('#lbCounter');
+    const lbLoading = $('#lbLoading');
+    const lbPrev = $('#lbPrev');
+    const lbNext = $('#lbNext');
+    const lbZoomLabel = $('#lbZoomLabel');
+    const lbFit = $('#lbFit');
+    const lbZoomIn = $('#lbZoomIn');
+    const lbZoomOut = $('#lbZoomOut');
+
+    let activeList = [];
+    let activePos = 0;
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+    const MIN_SCALE = 1;
+    const MAX_SCALE = 5;
+
+    function visibleCardIndices() {
+      return $$('.shot-card').filter(card => !card.closest('.gallery-section').classList.contains('hidden'))
+        .map(card => Number(card.dataset.index));
+    }
+
+    function resetTransform() {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      applyTransform();
+    }
+    function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+    function fitDisplaySize() {
+      const vw = lbViewport.clientWidth;
+      const vh = lbViewport.clientHeight;
+      const iw = lbImg.naturalWidth || 1;
+      const ih = lbImg.naturalHeight || 1;
+      const isMobile = window.innerWidth <= 760;
+      const availW = Math.max(80, vw - (isMobile ? 0 : 110));
+      const availH = Math.max(80, vh);
+      const ratio = Math.min(availW / iw, availH / ih);
+      return { w: iw * ratio, h: ih * ratio, vw, vh };
+    }
+    function clampPan() {
+      const { w, h, vw, vh } = fitDisplaySize();
+      const maxX = Math.max(0, (w * scale - vw + 12) / 2);
+      const maxY = Math.max(0, (h * scale - vh + 12) / 2);
+      tx = clamp(tx, -maxX, maxX);
+      ty = clamp(ty, -maxY, maxY);
+    }
+    function applyTransform() {
+      lbCanvas.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+      lbZoomLabel.textContent = `${Math.round(scale * 100)}%`;
+    }
+    function setScale(next, keepCenter = true) {
+      const old = scale;
+      const nextScale = clamp(next, MIN_SCALE, MAX_SCALE);
+      if (nextScale === old) return;
+      if (nextScale === 1) {
+        tx = 0;
+        ty = 0;
+      } else if (!keepCenter) {
+        const ratio = nextScale / old;
+        tx *= ratio;
+        ty *= ratio;
+      }
+      scale = nextScale;
+      clampPan();
+      applyTransform();
+    }
+
+    function renderLightboxItem() {
+      const item = GALLERY[activeList[activePos]];
+      if (!item) return;
+      resetTransform();
+      lbLoading.hidden = false;
+      lbTitle.textContent = item.title;
+      lbChip.textContent = item.cat;
+      lbCounter.textContent = `${activePos + 1} / ${activeList.length}`;
+      lbPrev.disabled = activeList.length <= 1;
+      lbNext.disabled = activeList.length <= 1;
+      lbImg.onload = () => { lbLoading.hidden = true; clampPan(); applyTransform(); };
+      lbImg.onerror = () => { lbLoading.hidden = true; showToast('图片加载失败，请稍后重试'); };
+      lbImg.src = item.url;
+      lbImg.alt = item.title;
+      // 预加载相邻图片，切换更顺畅
+      [activePos - 1, activePos + 1].forEach(pos => {
+        const next = GALLERY[activeList[pos]];
+        if (next) { const pre = new Image(); pre.src = next.url; }
+      });
+    }
+    function openLightbox(index) {
+      activeList = visibleCardIndices();
+      activePos = Math.max(0, activeList.indexOf(Number(index)));
+      if (!activeList.length) activeList = [Number(index)];
+      if (activePos < 0) activePos = 0;
+      document.body.classList.add('lb-open');
+      document.body.style.overflow = 'hidden';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      renderLightboxItem();
+      setTimeout(() => $('#lbClose').focus({ preventScroll: true }), 30);
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lb-open');
+      document.body.style.overflow = '';
+      lbImg.src = 'https://aka.doubaocdn.com/s/GxKyWCvZ8I';
+      lbImg.alt = '微风俱乐部';
+    }
+    function stepLightbox(delta) {
+      if (!activeList.length) return;
+      activePos = (activePos + delta + activeList.length) % activeList.length;
+      renderLightboxItem();
+    }
+
+    $$('.shot-card').forEach(card => {
+      card.addEventListener('click', () => openLightbox(card.dataset.index));
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(card.dataset.index);
+        }
+      });
+    });
+    $('#lbClose').addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', () => stepLightbox(-1));
+    lbNext.addEventListener('click', () => stepLightbox(1));
+    lbFit.addEventListener('click', resetTransform);
+    lbZoomIn.addEventListener('click', () => setScale(scale * 1.28));
+    lbZoomOut.addEventListener('click', () => setScale(scale / 1.28));
+
+    /* ===== 拖动 / 双指缩放 / 双击 ===== */
+    const pointers = new Map();
+    let panStart = null;
+    let pinchStart = null;
+    let lastTap = { time: 0, x: 0, y: 0 };
+
+    lbViewport.addEventListener('pointerdown', e => {
+      if (e.button !== undefined && e.button !== 0) return;
+      lbViewport.setPointerCapture?.(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) {
+        panStart = { x: e.clientX, y: e.clientY, tx, ty, time: performance.now(), moved: 0 };
+        pinchStart = null;
+        lbViewport.classList.add('dragging');
+      } else if (pointers.size === 2) {
+        const pts = Array.from(pointers.values());
+        const dx = pts[0].x - pts[1].x;
+        const dy = pts[0].y - pts[1].y;
+        pinchStart = { dist: Math.hypot(dx, dy) || 1, scale, tx, ty };
+        panStart = null;
+      }
+    });
+
+    lbViewport.addEventListener('pointermove', e => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size >= 2 && pinchStart) {
+        const pts = Array.from(pointers.values());
+        const dx = pts[0].x - pts[1].x;
+        const dy = pts[0].y - pts[1].y;
+        const dist = Math.hypot(dx, dy) || 1;
+        setScale(pinchStart.scale * (dist / pinchStart.dist));
+      } else if (panStart && pointers.size === 1) {
+        const moveX = e.clientX - panStart.x;
+        const moveY = e.clientY - panStart.y;
+        panStart.moved = Math.max(panStart.moved, Math.hypot(moveX, moveY));
+        if (scale > 1) {
+          tx = panStart.tx + moveX;
+          ty = panStart.ty + moveY;
+          clampPan();
+          applyTransform();
+        }
+      }
+    });
+
+    function endPointer(e) {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.delete(e.pointerId);
+      if (pointers.size === 0) {
+        lbViewport.classList.remove('dragging');
+        const now = performance.now();
+        if (panStart && panStart.moved < 8 && now - panStart.time < 320) {
+          // 双击 / 双击屏幕切换放大
+          const isDoubleTap = now - lastTap.time < 340 && Math.hypot(panStart.x - lastTap.x, panStart.y - lastTap.y) < 30;
+          if (isDoubleTap && e.type === 'pointerup') {
+            setScale(scale > 1 ? 1 : 2.2);
+            lastTap = { time: 0, x: 0, y: 0 };
+          } else {
+            lastTap = { time: now, x: panStart.x, y: panStart.y };
+          }
+        } else if (panStart && scale === 1 && e.type === 'pointerup') {
+          // 未放大时左右滑动切换图片
+          const dx = e.clientX - panStart.x;
+          const dy = e.clientY - panStart.y;
+          if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.5) stepLightbox(dx < 0 ? 1 : -1);
+        }
+        panStart = null;
+        pinchStart = null;
+      } else if (pointers.size === 1) {
+        const remaining = Array.from(pointers.values())[0];
+        panStart = { x: remaining.x, y: remaining.y, tx, ty, time: performance.now(), moved: 0 };
+        pinchStart = null;
+      }
+    }
+    lbViewport.addEventListener('pointerup', endPointer);
+    lbViewport.addEventListener('pointercancel', endPointer);
+
+    lbViewport.addEventListener('wheel', e => {
+      if (!lightbox.classList.contains('open')) return;
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      setScale(scale * factor);
+    }, { passive: false });
+
+    /* ===== 键盘 ===== */
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
+      else if (e.key === '+' || e.key === '=') { e.preventDefault(); setScale(scale * 1.28); }
+      else if (e.key === '-') { e.preventDefault(); setScale(scale / 1.28); }
+      else if (e.key === '0') { e.preventDefault(); resetTransform(); }
+    });
+
+    /* ===== 防保存 / 防右键 / 防拖拽 ===== */
+    function isProtectedTarget(target) {
+      return target && target.closest && (target.closest('.protected-zone') || document.body.classList.contains('lb-open'));
+    }
+    document.addEventListener('contextmenu', e => {
+      if (isProtectedTarget(e.target)) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('dragstart', e => {
+      if (e.target && e.target.tagName === 'IMG' && !e.target.classList.contains('qr-img')) e.preventDefault();
+    });
+    document.addEventListener('selectstart', e => {
+      if (isProtectedTarget(e.target)) e.preventDefault();
+    });
+    document.addEventListener('copy', e => {
+      if (document.body.classList.contains('lb-open')) e.preventDefault();
+    });
+
+    /* ===== 打印 / 保存快捷键 / 截屏键保护 ===== */
+    const guardLayer = $('#guardLayer');
+    const guardTitle = $('#guardTitle');
+    const guardText = $('#guardText');
+    let guardTimer = 0;
+    function guardOn(title, text, autoHide) {
+      if (guardTitle && title) guardTitle.textContent = title;
+      if (guardText && text) guardText.textContent = text;
+      document.documentElement.classList.add('guard-on');
+      clearTimeout(guardTimer);
+      if (autoHide) guardTimer = setTimeout(guardOff, autoHide);
+    }
+    function guardOff() {
+      document.documentElement.classList.remove('guard-on');
+    }
+    document.addEventListener('keydown', e => {
+      const k = (e.key || '').toLowerCase();
+      const saveKey = (e.ctrlKey || e.metaKey) && (k === 's' || k === 'p');
+      const screenshotKey = e.key === 'PrintScreen' ||
+        (e.metaKey && e.shiftKey && ['3', '4', '5', 's'].includes(k)) ||
+        (e.altKey && e.key === 'PrintScreen');
+      if (saveKey) {
+        e.preventDefault();
+        guardOn('已关闭保存与打印', '本页图片仅供在线预览，不支持保存、打印或导出。', 1400);
+      } else if (screenshotKey) {
+        e.preventDefault();
+        guardOn('检测到截屏操作', '图片已临时模糊处理；请勿截图、录屏或转发。', 1600);
+      }
+    }, true);
+    window.addEventListener('keyup', e => {
+      if (e.key === 'PrintScreen') setTimeout(guardOff, 1200);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) guardOn('图片已临时隐藏', '切换到其他窗口时，图片会自动隐藏；返回后继续查看。', 0);
+      else setTimeout(guardOff, 180);
+    });
+    window.addEventListener('blur', () => {
+      if (document.body.classList.contains('lb-open')) {
+        guardOn('窗口已失焦', '放大预览已临时模糊，返回页面后继续显示。', 0);
+      }
+    });
+    window.addEventListener('focus', () => setTimeout(guardOff, 120));
+    window.addEventListener('beforeprint', e => {
+      e.preventDefault();
+      guardOn('不支持打印', '本页图片仅供在线预览，不支持打印或导出。', 1600);
+    });
+
+    /* 阻止浏览器网页录屏接口（系统级录屏仍需操作系统层面限制） */
+    try {
+      if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+        navigator.mediaDevices.getDisplayMedia = function () {
+          showToast('本页禁止录制屏幕');
+          return Promise.reject(new DOMException('Screen capture is disabled on this page', 'NotAllowedError'));
+        };
+      }
+    } catch (err) {}
+
+    /* 触屏长按保护：仅作用于图库与预览，不影响负责人二维码长按保存 */
+    document.addEventListener('touchstart', e => {
+      if (e.target && e.target.closest && e.target.closest('.protected-zone') && e.touches.length > 1) {
+        // 双指缩放由 pointer 事件处理
+      }
+    }, { passive: true });
+
+    /* 图库分类筛选在 resize 时保持正确 */
+    window.addEventListener('pagehide', guardOff);
+  </script>
 </body>
 </html>
