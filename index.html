@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f2f8f6">
   <link rel="icon" type="image/png" href="https://aka.doubaocdn.com/s/GxKyWCvZ8I">
   <link rel="apple-touch-icon" href="https://aka.doubaocdn.com/s/GxKyWCvZ8I">
-  <meta name="description" content="微风俱乐部联系方式与完整价目图库：预存充值、价目表、礼物单、周星礼与活动玩法">
+  <meta name="description" content="微风俱乐部联系方式与完整价目图库：预存方案、价目表、礼物单、周星礼与活动资讯">
   <meta property="og:title" content="微风俱乐部 · 联系与完整价目图库">
   <meta property="og:description" content="点击查看完整价目、预存福利、礼物单、周星礼与俱乐部活动">
   <meta property="og:type" content="website">
@@ -408,6 +408,24 @@
       color:var(--ink-soft);
       text-align:center;
     }
+    .compliance-box{
+      margin-top:14px;
+      padding:16px 18px;
+      border-radius:14px;
+      background:#f8fbfa;
+      border:1px solid var(--line);
+      color:var(--ink-soft);
+      font-size:12px;
+      line-height:1.9;
+    }
+    .compliance-box strong{
+      display:block;
+      margin-bottom:4px;
+      color:var(--brand-deep);
+      font-size:13px;
+      letter-spacing:1px;
+    }
+    .compliance-box p + p{margin-top:6px}
 
     /* ===== 图库标题与筛选 ===== */
     .gallery-head{
@@ -943,11 +961,11 @@
       </a>
       <nav class="nav-scroll" aria-label="页面导航">
         <a class="nav-pill" href="#contact">负责人微信</a>
-        <button class="nav-pill" type="button" data-jump-cat="预存充值">预存充值</button>
+        <button class="nav-pill" type="button" data-jump-cat="预存充值">预存方案</button>
         <button class="nav-pill" type="button" data-jump-cat="价目表">价目表</button>
         <button class="nav-pill" type="button" data-jump-cat="礼物单">礼物单</button>
         <button class="nav-pill" type="button" data-jump-cat="周星礼">周星礼</button>
-        <button class="nav-pill" type="button" data-jump-cat="活动玩法">活动玩法</button>
+        <button class="nav-pill" type="button" data-jump-cat="活动玩法">活动资讯</button>
       </nav>
       <button class="copy-link" type="button" id="copyPageLink">复制链接</button>
     </div>
@@ -958,7 +976,7 @@
       <div class="hero-copy">
         <span class="kicker">WEIFENG CLUB · 联系与图库</span>
         <h1>微风俱乐部<small>联系通道 · 完整价目与福利</small></h1>
-        <p class="hero-desc">这里汇总了微风俱乐部的预存充值、综合价目、礼物单、限定周星礼与日常活动玩法。点击任意图片即可放大查看，支持手机、平板与电脑同步浏览。</p>
+        <p class="hero-desc">这里汇总了微风俱乐部的预存方案、综合价目、礼物单、限定周星礼与日常活动资讯。点击任意图片即可放大查看，支持手机、平板与电脑同步浏览。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#gallery">查看完整图库</a>
           <a class="btn btn-ghost" href="#contact">添加负责人微信</a>
@@ -972,7 +990,7 @@
             <div class="side-sub">OFFICIAL PRICE & GIFT GALLERY</div>
           </div>
         </div>
-        <p class="side-text">价目、预存与礼物福利统一在线展示，内容以图内说明为准。下单或充值前，请与负责人再次核对项目与金额用途。</p>
+        <p class="side-text">价目与活动信息统一在线展示，内容以图内说明为准；页面仅作信息展示，不提供在线支付或下单入口。</p>
         <div class="stats">
           <div class="stat"><strong>31</strong><span>图库张数</span></div>
           <div class="stat"><strong>5</strong><span>内容分类</span></div>
@@ -1005,13 +1023,18 @@
         <div class="wxid">董事长微信号：<code id="wxidText">wxid_vz26bsnn6qlw22</code><button class="mini-copy" type="button" id="copyWxid">复制</button></div>
       </div>
       <div class="notice">图片仅供在线预览：图库已关闭右键保存、长按下载与打印；系统级截屏 / 录屏请自觉遵守，勿转发。</div>
+      <div class="compliance-box">
+        <strong>页面说明</strong>
+        <p>本页由「微风俱乐部」（个人运营）维护，仅用于展示线上互动陪伴服务的项目与活动信息，不提供在线支付、下单或交易入口。页面所示联系方式仅用于咨询添加。</p>
+        <p>涉及服务内容、费用与规则，请添加负责人微信后确认；未成年人请勿购买。若页面内容有误或需要更正，请通过上方微信联系处理。</p>
+      </div>
     </section>
 
     <!-- ===== 图库 ===== -->
     <section class="gallery-head" id="gallery" aria-label="价目与活动图库">
       <div>
         <h2>完整价目与活动图库</h2>
-        <p>共 31 张图，包含预存充值、价目表、礼物单、周星礼与活动玩法。点击图片放大后可双指缩放、拖动查看，也可左右切换上一张 / 下一张。</p>
+        <p>共 31 张图，包含预存方案、价目表、礼物单、周星礼与活动资讯。点击图片放大后可双指缩放、拖动查看，也可左右切换上一张 / 下一张。</p>
       </div>
       <div class="legend"><i></i>点击任意图片可放大</div>
     </section>
@@ -1019,8 +1042,8 @@
     <div class="filter-bar" id="filterBar" role="tablist" aria-label="图库分类筛选"></div>
 
     <div id="gallerySections" class="protected-zone">
-      <section class="gallery-section" id="cat-0" data-cat="预存充值" aria-label="预存充值">
-      <div class="sec-head"><span class="dot"></span><h3>预存充值</h3><span class="sec-count">5 张</span></div>
+      <section class="gallery-section" id="cat-0" data-cat="预存充值" aria-label="预存方案">
+      <div class="sec-head"><span class="dot"></span><h3>预存方案</h3><span class="sec-count">5 张</span></div>
       <div class="shots">
         <article class="shot-card" data-index="0" data-cat="预存充值" role="button" tabindex="0" aria-label="放大查看：预存表与专属福利">
           <div class="shot-frame portrait">
@@ -1028,7 +1051,7 @@
           </div>
           <div class="shot-meta">
             <div class="shot-title">预存表与专属福利</div>
-            <div class="shot-cat">预存充值</div>
+            <div class="shot-cat">预存方案</div>
           </div>
         </article><article class="shot-card" data-index="1" data-cat="预存充值" role="button" tabindex="0" aria-label="放大查看：威风俱乐部预存表（基础区 / 进阶区）">
           <div class="shot-frame portrait">
@@ -1036,7 +1059,7 @@
           </div>
           <div class="shot-meta">
             <div class="shot-title">威风俱乐部预存表（基础区 / 进阶区）</div>
-            <div class="shot-cat">预存充值</div>
+            <div class="shot-cat">预存方案</div>
           </div>
         </article><article class="shot-card" data-index="2" data-cat="预存充值" role="button" tabindex="0" aria-label="放大查看：预存表（文字版）">
           <div class="shot-frame portrait">
@@ -1044,15 +1067,15 @@
           </div>
           <div class="shot-meta">
             <div class="shot-title">预存表（文字版）</div>
-            <div class="shot-cat">预存充值</div>
+            <div class="shot-cat">预存方案</div>
           </div>
-        </article><article class="shot-card" data-index="3" data-cat="预存充值" role="button" tabindex="0" aria-label="放大查看：威风 CLUB 充值福利表">
+        </article><article class="shot-card" data-index="3" data-cat="预存充值" role="button" tabindex="0" aria-label="放大查看：威风 CLUB 预存权益表">
           <div class="shot-frame portrait">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S5RCbrPoqosM8AxAN6pcLw0Rn4c" alt="威风 CLUB 充值福利表" loading="lazy" decoding="async" draggable="false">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S5RCbrPoqosM8AxAN6pcLw0Rn4c" alt="威风 CLUB 预存权益表" loading="lazy" decoding="async" draggable="false">
           </div>
           <div class="shot-meta">
-            <div class="shot-title">威风 CLUB 充值福利表</div>
-            <div class="shot-cat">预存充值</div>
+            <div class="shot-title">威风 CLUB 预存权益表</div>
+            <div class="shot-cat">预存方案</div>
           </div>
         </article><article class="shot-card" data-index="4" data-cat="预存充值" role="button" tabindex="0" aria-label="放大查看：威风俱乐部常规预存表">
           <div class="shot-frame wide">
@@ -1060,7 +1083,7 @@
           </div>
           <div class="shot-meta">
             <div class="shot-title">威风俱乐部常规预存表</div>
-            <div class="shot-cat">预存充值</div>
+            <div class="shot-cat">预存方案</div>
           </div>
         </article>
       </div>
@@ -1251,8 +1274,8 @@
         </article>
       </div>
     </section>
-    <section class="gallery-section" id="cat-26" data-cat="活动玩法" aria-label="活动玩法">
-      <div class="sec-head"><span class="dot"></span><h3>活动玩法</h3><span class="sec-count">5 张</span></div>
+    <section class="gallery-section" id="cat-26" data-cat="活动玩法" aria-label="活动资讯">
+      <div class="sec-head"><span class="dot"></span><h3>活动资讯</h3><span class="sec-count">5 张</span></div>
       <div class="shots">
         <article class="shot-card" data-index="26" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：侦探小狐狸 · 疯狂飞行棋">
           <div class="shot-frame portrait">
@@ -1260,23 +1283,23 @@
           </div>
           <div class="shot-meta">
             <div class="shot-title">侦探小狐狸 · 疯狂飞行棋</div>
-            <div class="shot-cat">活动玩法</div>
+            <div class="shot-cat">活动资讯</div>
           </div>
-        </article><article class="shot-card" data-index="27" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：威风 Club 抽奖活动">
+        </article><article class="shot-card" data-index="27" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：威风 Club 主题活动">
           <div class="shot-frame wide">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BFKqbOM4ooaeu6xAbkhcutsOnbd" alt="威风 Club 抽奖活动" loading="lazy" decoding="async" draggable="false">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BFKqbOM4ooaeu6xAbkhcutsOnbd" alt="威风 Club 主题活动" loading="lazy" decoding="async" draggable="false">
           </div>
           <div class="shot-meta">
-            <div class="shot-title">威风 Club 抽奖活动</div>
-            <div class="shot-cat">活动玩法</div>
+            <div class="shot-title">威风 Club 主题活动</div>
+            <div class="shot-cat">活动资讯</div>
           </div>
-        </article><article class="shot-card" data-index="28" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：8.8 元超级大转盘">
+        </article><article class="shot-card" data-index="28" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：8.8 元转盘活动">
           <div class="shot-frame wide">
-            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTLfboYPqotuaKxu2uccrx3mnFe" alt="8.8 元超级大转盘" loading="lazy" decoding="async" draggable="false">
+            <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTLfboYPqotuaKxu2uccrx3mnFe" alt="8.8 元转盘活动" loading="lazy" decoding="async" draggable="false">
           </div>
           <div class="shot-meta">
-            <div class="shot-title">8.8 元超级大转盘</div>
-            <div class="shot-cat">活动玩法</div>
+            <div class="shot-title">8.8 元转盘活动</div>
+            <div class="shot-cat">活动资讯</div>
           </div>
         </article><article class="shot-card" data-index="29" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：WF 俱乐部大富翁">
           <div class="shot-frame portrait">
@@ -1284,7 +1307,7 @@
           </div>
           <div class="shot-meta">
             <div class="shot-title">WF 俱乐部大富翁</div>
-            <div class="shot-cat">活动玩法</div>
+            <div class="shot-cat">活动资讯</div>
           </div>
         </article><article class="shot-card" data-index="30" data-cat="活动玩法" role="button" tabindex="0" aria-label="放大查看：夏日限定 · 饮品单">
           <div class="shot-frame wide">
@@ -1292,7 +1315,7 @@
           </div>
           <div class="shot-meta">
             <div class="shot-title">夏日限定 · 饮品单</div>
-            <div class="shot-cat">活动玩法</div>
+            <div class="shot-cat">活动资讯</div>
           </div>
         </article>
       </div>
@@ -1300,7 +1323,8 @@
     </div>
 
     <footer class="footer">
-      <p><strong>微风俱乐部</strong> · 本页面仅用于合法合规的商务联系与咨询，不涉及任何违法违规活动。</p>
+      <p><strong>微风俱乐部</strong> · 本页面仅用于合法合规的项目与活动信息展示，不提供在线支付、下单或交易功能。</p>
+      <p>运营者：微风俱乐部（个人运营） · 联系微信：wxid_vz26bsnn6qlw22</p>
       <p>如在微信内无法打开本页，可复制链接到手机浏览器访问；手机 / 平板 / 电脑三端显示同一版本。</p>
       <p>© 微风俱乐部 保留所有权利</p>
     </footer>
@@ -1348,7 +1372,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const GALLERY = [{"title":"预存表与专属福利","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JAfSbGXGuojiLKx6p3wcdy6wnhD","w":1097,"h":1958},{"title":"威风俱乐部预存表（基础区 / 进阶区）","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UonMbMuIDoK7VdxNBsmcBW8jncW","w":906,"h":1280},{"title":"预存表（文字版）","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VNFwbvYWdoKmi1xNDM1cu1DvnKg","w":1176,"h":1280},{"title":"威风 CLUB 充值福利表","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S5RCbrPoqosM8AxAN6pcLw0Rn4c","w":1104,"h":2362},{"title":"威风俱乐部常规预存表","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JM1bbmA0MohSxnxv53hccWUinJc","w":1220,"h":740},{"title":"综合价目表（和平 / 蛋仔 / 三角洲）","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PWnzbh2uIo7HvQxVXMLct2DVnMd","w":1280,"h":4096},{"title":"综合价目表（游戏 / 陪玩 / 包天）","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IGsab0NJlovT2CxMCj2c6bGKnwc","w":1280,"h":4096},{"title":"威风价格表（超自然 / 代肝 / 赌金）","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KZD0bXKX9owoqfxChiAcN5nJnGh","w":848,"h":2712},{"title":"瓦罗兰特特价表","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LNDUb5W42opMQWxC6hNcHukcnGf","w":848,"h":2434},{"title":"猫咪小窝价目","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FK8Wbw8tToc5JUxDZWxcWBDOnce","w":1220,"h":846},{"title":"威风 Club 长驻礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PRJ9bQHofokpnNxRJzKc069pn2e","w":1080,"h":608},{"title":"威风专属礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Gxo0bqeCIo7ZWExtAbFcqbXhnTb","w":978,"h":1280},{"title":"威风 CLUB 限定礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JR2gbWDqIogfuOx52IEcPw4Unih","w":1279,"h":725},{"title":"威风限定礼物单（企鹅版）","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Zqs1bTWuuoQ7cexjxE7coNfMn9b","w":1280,"h":1255},{"title":"感谢老板投喂","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RKLxbVeyOo7UuGxvMuEcOA87nFg","w":1220,"h":1821},{"title":"Chiikawa 常驻礼物","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IXcVbbVSHocof5xP6C8cWZ0NnFo","w":1056,"h":1855},{"title":"WF Club 恶搞礼物单（黑粉版）","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z1WIbMFmJoHqfOxqrwycBQLCnSd","w":1220,"h":2008},{"title":"WF-CLUB 无畏契约礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JMkebMGqZoPGL0xs5aocNLDmnVg","w":1220,"h":633},{"title":"恶搞礼物单（黑白版）","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RDeGbqlOgowb8ExDcXqcqq73nse","w":1095,"h":1063},{"title":"周星礼 · 蝶翼翩纱 / 心萤轻叩 / 凝釉玫瑰","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RorpbdNQNoryfWxOHNQclw8KnGh","w":1080,"h":1080},{"title":"周星礼 · 忧郁蝴蝶 / 花絮玫瑰 / 雾屿戒指","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F9EQbkbzuowILrxHiN7co8i5nQh","w":1080,"h":1080},{"title":"黑粉兔叽限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tt4qbLvLKoZrJlx7qukc24eOnFe","w":1286,"h":1280},{"title":"疯狂星期四限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B0ADbVDpOoeMoMxGNGtcZ8fAnOo","w":1220,"h":1202},{"title":"花火大会限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SWvvbY1n7okfauxM6gxcStm6njg","w":1220,"h":805},{"title":"周星礼 · 音乐碎片 / 时光重塑 / 天鹅之堡","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EtF1bnVjAoHtvZxHBA5cQLKYnds","w":1220,"h":1203},{"title":"WF 限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xz5sbhnsuoYdEmxIcbDc6NBFnSe","w":1220,"h":1129},{"title":"侦探小狐狸 · 疯狂飞行棋","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZeyxbGZBco6SaYx1hyDckludnfZ","w":1220,"h":1707},{"title":"威风 Club 抽奖活动","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BFKqbOM4ooaeu6xAbkhcutsOnbd","w":1220,"h":710},{"title":"8.8 元超级大转盘","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTLfboYPqotuaKxu2uccrx3mnFe","w":1220,"h":675},{"title":"WF 俱乐部大富翁","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VJStbYWAeo7WJDxp0I8cc0Q9nBP","w":1220,"h":1483},{"title":"夏日限定 · 饮品单","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NYZ4blkoyodD1ixRRO5cf87RnAg","w":1220,"h":843}];
+    const GALLERY = [{"title":"预存表与专属福利","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JAfSbGXGuojiLKx6p3wcdy6wnhD","w":1097,"h":1958},{"title":"威风俱乐部预存表（基础区 / 进阶区）","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UonMbMuIDoK7VdxNBsmcBW8jncW","w":906,"h":1280},{"title":"预存表（文字版）","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VNFwbvYWdoKmi1xNDM1cu1DvnKg","w":1176,"h":1280},{"title":"威风 CLUB 预存权益表","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S5RCbrPoqosM8AxAN6pcLw0Rn4c","w":1104,"h":2362},{"title":"威风俱乐部常规预存表","cat":"预存充值","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JM1bbmA0MohSxnxv53hccWUinJc","w":1220,"h":740},{"title":"综合价目表（和平 / 蛋仔 / 三角洲）","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PWnzbh2uIo7HvQxVXMLct2DVnMd","w":1280,"h":4096},{"title":"综合价目表（游戏 / 陪玩 / 包天）","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IGsab0NJlovT2CxMCj2c6bGKnwc","w":1280,"h":4096},{"title":"威风价格表（超自然 / 代肝 / 赌金）","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KZD0bXKX9owoqfxChiAcN5nJnGh","w":848,"h":2712},{"title":"瓦罗兰特特价表","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LNDUb5W42opMQWxC6hNcHukcnGf","w":848,"h":2434},{"title":"猫咪小窝价目","cat":"价目表","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FK8Wbw8tToc5JUxDZWxcWBDOnce","w":1220,"h":846},{"title":"威风 Club 长驻礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PRJ9bQHofokpnNxRJzKc069pn2e","w":1080,"h":608},{"title":"威风专属礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Gxo0bqeCIo7ZWExtAbFcqbXhnTb","w":978,"h":1280},{"title":"威风 CLUB 限定礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JR2gbWDqIogfuOx52IEcPw4Unih","w":1279,"h":725},{"title":"威风限定礼物单（企鹅版）","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Zqs1bTWuuoQ7cexjxE7coNfMn9b","w":1280,"h":1255},{"title":"感谢老板投喂","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RKLxbVeyOo7UuGxvMuEcOA87nFg","w":1220,"h":1821},{"title":"Chiikawa 常驻礼物","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IXcVbbVSHocof5xP6C8cWZ0NnFo","w":1056,"h":1855},{"title":"WF Club 恶搞礼物单（黑粉版）","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z1WIbMFmJoHqfOxqrwycBQLCnSd","w":1220,"h":2008},{"title":"WF-CLUB 无畏契约礼物单","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JMkebMGqZoPGL0xs5aocNLDmnVg","w":1220,"h":633},{"title":"恶搞礼物单（黑白版）","cat":"礼物单","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RDeGbqlOgowb8ExDcXqcqq73nse","w":1095,"h":1063},{"title":"周星礼 · 蝶翼翩纱 / 心萤轻叩 / 凝釉玫瑰","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RorpbdNQNoryfWxOHNQclw8KnGh","w":1080,"h":1080},{"title":"周星礼 · 忧郁蝴蝶 / 花絮玫瑰 / 雾屿戒指","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F9EQbkbzuowILrxHiN7co8i5nQh","w":1080,"h":1080},{"title":"黑粉兔叽限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tt4qbLvLKoZrJlx7qukc24eOnFe","w":1286,"h":1280},{"title":"疯狂星期四限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B0ADbVDpOoeMoMxGNGtcZ8fAnOo","w":1220,"h":1202},{"title":"花火大会限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SWvvbY1n7okfauxM6gxcStm6njg","w":1220,"h":805},{"title":"周星礼 · 音乐碎片 / 时光重塑 / 天鹅之堡","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EtF1bnVjAoHtvZxHBA5cQLKYnds","w":1220,"h":1203},{"title":"WF 限定周星礼","cat":"周星礼","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xz5sbhnsuoYdEmxIcbDc6NBFnSe","w":1220,"h":1129},{"title":"侦探小狐狸 · 疯狂飞行棋","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZeyxbGZBco6SaYx1hyDckludnfZ","w":1220,"h":1707},{"title":"威风 Club 主题活动","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BFKqbOM4ooaeu6xAbkhcutsOnbd","w":1220,"h":710},{"title":"8.8 元转盘活动","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CTLfboYPqotuaKxu2uccrx3mnFe","w":1220,"h":675},{"title":"WF 俱乐部大富翁","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VJStbYWAeo7WJDxp0I8cc0Q9nBP","w":1220,"h":1483},{"title":"夏日限定 · 饮品单","cat":"活动玩法","url":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NYZ4blkoyodD1ixRRO5cf87RnAg","w":1220,"h":843}];
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -1389,11 +1413,12 @@
     /* ===== 分类筛选 ===== */
     const filterBar = $('#filterBar');
     const sections = $$('.gallery-section');
+    const CAT_LABEL = { '预存充值': '预存方案', '活动玩法': '活动资讯' };
     const categories = [['all', '全部', GALLERY.length]].concat(
       Object.entries(GALLERY.reduce((acc, item) => {
         acc[item.cat] = (acc[item.cat] || 0) + 1;
         return acc;
-      }, {})).map(([label, count]) => [label, label, count])
+      }, {})).map(([label, count]) => [label, CAT_LABEL[label] || label, count])
     );
     filterBar.innerHTML = categories.map(([key, label, count], idx) =>
       `<button class="filter-btn${idx === 0 ? ' active' : ''}" type="button" role="tab" aria-selected="${idx === 0}" data-filter="${key}">${label}<span class="count">${count}</span></button>`
